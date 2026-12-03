@@ -1,0 +1,62 @@
+/* Innovation Gateway drawer. Built and maintained by the Gateway team; please don't edit it on the website side.
+   Desktop: a tab fixed to the right edge. Mobile (under 48em): a bar fixed to the bottom.
+   Uses tokens.css. */
+.gw-tab {
+  position: fixed; z-index: 900; right: 0; top: 50%; transform: translateY(-50%);
+  min-width: var(--target-min); min-height: 9rem; padding: var(--space-4) var(--space-2);
+  writing-mode: vertical-rl; rotate: 180deg;
+  border: 2px solid var(--dl-white); border-right: 0; border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--color-surface-strong); color: var(--color-on-strong);
+  font: 700 var(--text-sm)/1.2 var(--font-heading); letter-spacing: 0.04em; cursor: pointer;
+}
+.gw-tab:hover { background: var(--dl-eyebrow-blue); }
+.gw-tab:focus-visible { outline: var(--focus-ring-on-dark); outline-offset: 2px; }
+
+.gw-drawer {
+  position: fixed; inset: 0 0 0 auto; margin: 0; width: var(--drawer-width); max-width: 100vw;
+  height: 100dvh; max-height: 100dvh; padding: 0; border: 0;
+  background: var(--color-bg); color: var(--color-text); box-shadow: -0.5rem 0 2rem rgb(12 58 71 / 0.25);
+  font-family: var(--font-body);
+}
+.gw-drawer::backdrop { background: rgb(12 58 71 / 0.55); }
+.gw-drawer[open] { animation: gw-in-right 180ms ease-out; }
+@keyframes gw-in-right { from { translate: 100% 0; } to { translate: 0 0; } }
+
+.gw-inner { display: flex; flex-direction: column; gap: var(--space-6); min-height: 100%; padding: var(--space-6); }
+.gw-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.gw-head h2 { margin: 0; font-size: var(--text-xl); }
+.gw-close {
+  flex: none; min-width: var(--target-min); min-height: var(--target-min);
+  border: 2px solid var(--color-text); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text);
+  font: 700 var(--text-sm)/1 var(--font-body); cursor: pointer;
+}
+.gw-close:focus-visible, .gw-drawer a:focus-visible, .gw-drawer input:focus-visible, .gw-drawer button:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+.gw-intro { margin: 0; }
+.gw-search label { display: block; font-weight: 700; margin-bottom: var(--space-2); }
+.gw-search-row { display: flex; gap: var(--space-2); }
+.gw-search input { flex: 1; min-width: 0; min-height: var(--target-min); padding: var(--space-3); border: 2px solid var(--color-text); border-radius: var(--radius); font: inherit; }
+.gw-search button, .gw-cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-min); padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-surface-strong); border-radius: var(--radius); background: var(--color-surface-strong); color: var(--color-on-strong);
+  font: 700 var(--text-base)/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+}
+.gw-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.gw-links a { display: flex; align-items: center; min-height: var(--target-min); padding: var(--space-2) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg-alt); color: var(--color-text); font-weight: 700; text-decoration: none; }
+.gw-links a:hover { text-decoration: underline; }
+.gw-foot { margin-top: auto; display: grid; gap: var(--space-3); }
+
+@media (max-width: 47.99em) {
+  .gw-tab {
+    top: auto; bottom: 0; left: 0; right: 0; transform: none; rotate: 0deg; writing-mode: horizontal-tb;
+    width: 100%; min-height: var(--target-min); padding: var(--space-3) var(--space-4);
+    border: 0; border-top: 2px solid var(--dl-white); border-radius: 0;
+  }
+  /* Keep focused content from being hidden behind the bar (WCAG 2.4.11). */
+  html.gw-has-tab { scroll-padding-bottom: calc(var(--target-min) + var(--space-4)); }
+  html.gw-has-tab body { padding-bottom: calc(var(--target-min) + var(--space-2)); }
+  .gw-drawer { inset: auto 0 0 0; width: 100vw; height: auto; max-height: 85dvh; border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -0.5rem 2rem rgb(12 58 71 / 0.25); }
+  .gw-drawer[open] { animation-name: gw-in-up; }
+  @keyframes gw-in-up { from { translate: 0 100%; } to { translate: 0 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .gw-drawer[open] { animation: none; } }
+@media print { .gw-tab, .gw-drawer { display: none !important; } }

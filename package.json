@@ -1,0 +1,17 @@
+{
+  "name": "disabled-life-website",
+  "private": true,
+  "description": "disAbled Life Alliance marketing website: plain HTML and CSS.",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "check": "node scripts/check-site.mjs && html-validate \"**/*.html\"",
+    "a11y": "node scripts/a11y.mjs",
+    "test": "npm run check && npm run a11y"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "html-validate": "10.17.1",
+    "playwright": "1.65.2"
+  }
+}

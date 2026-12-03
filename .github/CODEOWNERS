@@ -1,0 +1,8 @@
+# Changes to these files need review from the Gateway team (H&R) as well as disAbled Life.
+/vercel.json                    @benchutz @lachmanbenjamin
+/.github/                       @benchutz @lachmanbenjamin
+/AGENTS.md                      @benchutz @lachmanbenjamin
+/assets/css/tokens.css          @benchutz @lachmanbenjamin
+/assets/css/gateway-drawer.css  @lachmanbenjamin
+/assets/js/                     @benchutz @lachmanbenjamin
+/scripts/                       @lachmanbenjamin

@@ -1,0 +1,6 @@
+# PRE-LAUNCH: blocks search engines. At launch, replace with:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://disabledlifealliance.com/sitemap.xml
+User-agent: *
+Disallow: /

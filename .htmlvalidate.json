@@ -1,0 +1,15 @@
+{
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "rules": {
+    "no-trailing-whitespace": "off",
+    "void-style": "off",
+    "no-inline-style": "error",
+    "require-sri": "off",
+    "doctype-style": "off"
+  },
+  "elements": [
+    "html5"
+  ]
+}

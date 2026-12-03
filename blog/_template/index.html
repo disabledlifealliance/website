@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Article title | disAbled Life Alliance</title>
+    <meta name="description" content="One or two sentences that summarize the article for search results.">
+    <link rel="canonical" href="https://disabledlifealliance.com/blog/_template/">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/gateway-drawer.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="container">
+        <a href="/">disAbled Life</a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog/">Resources</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!--
+      ARTICLE TEMPLATE. To write a new article:
+      1. Copy this folder to /blog/your-article-slug/ (lowercase words joined by hyphens).
+      2. Change the <title>, description and canonical address above, and everything marked EDIT below.
+      3. Add a link to the article at the top of /blog/index.html.
+      4. Open a pull request. The preview link is the draft. Merging it publishes the article.
+    -->
+    <main id="main">
+      <article class="container reading">
+        <p class="eyebrow">Category <!-- EDIT --></p>
+        <h1>Article title goes here <!-- EDIT --></h1>
+        <p class="article-meta">By Author Name <!-- EDIT --> &middot; <time datetime="2026-12-01">December 1, 2026</time> <!-- EDIT both dates --></p>
+        <div class="article-body">
+          <p>Opening paragraph. Keep sentences short and plain. <!-- EDIT --></p>
+          <h2>A section heading</h2>
+          <p>Use headings in order (h2, then h3), never just to make text bigger.</p>
+          <figure>
+            <img src="/assets/img/placeholder.svg" alt="Describe what the image shows and why it matters" width="1200" height="675">
+            <figcaption>Optional caption.</figcaption>
+          </figure>
+          <p>Link text should say where it goes, for example <a href="/contact/">contact our team</a>, not "click here".</p>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer on-dark">
+      <div class="container">
+        <p>&copy; disAbled Life Alliance</p>
+      </div>
+    </footer>
+    <script src="/assets/js/gateway-drawer.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+# disAbled Life Alliance website
+
+The marketing website for disAbled Life Alliance: plain HTML and CSS, no framework, no build step.
+disAbled Life owns this repository and the hosting account. Every change is reviewed before it goes live.
+
+## How changes go live
+
+1. **Make the change on a branch**, never directly on `main`.
+2. **Open a pull request.** Automatic checks run, and Vercel posts a **preview link** showing exactly how the site will look.
+3. **Review the preview.** Ben Chutz (or a named disAbled Life reviewer) checks the page and approves the pull request.
+4. **Merge.** Merging to `main` publishes the change to the live site within a minute or two.
+5. **Undo, if needed.** In Vercel, open Deployments, pick the previous version and choose "Promote to Production". Or revert the pull request on GitHub.
+
+A draft article is simply an open pull request. Merging it publishes it.
+
+## Editing with Claude
+
+You can ask Claude (with GitHub connected) to make changes, for example "update the headline on the home page" or "turn these notes into a blog post". Claude follows the rules in [AGENTS.md](AGENTS.md), works on a branch and opens a pull request. You check the preview link and approve it. Claude never publishes on its own.
+
+## Folder layout
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `*/index.html` | Pages. Each folder is one web address, for example `contact/index.html` is `/contact/`. |
+| `blog/` | Articles. `blog/_template/` is the template to copy for each new article. |
+| `assets/css/tokens.css` | Colors, fonts and spacing shared with the Innovation Gateway. Change these values only here. |
+| `assets/css/base.css` | Shared page styles. |
+| `assets/css/gateway-drawer.css`, `assets/js/gateway-drawer.js` | The "Explore the Gateway" drawer. Maintained by the Gateway team; please don't edit. |
+| `assets/js/hubspot-form.js` | Sends contact and newsletter forms to HubSpot. |
+| `assets/fonts/` | Self-hosted fonts (Lexend for headings, Atkinson Hyperlegible Next for body text), both under the SIL Open Font License. |
+| `vercel.json` | Hosting settings: security headers and redirects. Changes need review by the Gateway team. |
+| `scripts/` | Automatic checks. |
+
+## Run it on your computer
+
+```bash
+npm install
+npm start          # serves the site at http://localhost:3000
+npm test           # site rules, HTML validation and the accessibility test
+```
+
+The first time, run `npx playwright install chromium` so the accessibility test has a browser.
+
+## Forms (HubSpot)
+
+Forms post directly to HubSpot's public form-submission endpoint. No API key is needed or allowed. See the comments at the top of `assets/js/hubspot-form.js`. For each form, create a matching form in HubSpot, then copy its Portal ID and Form ID into the page.
+
+## Launch checklist (website-specific)
+
+- [ ] Replace `robots.txt` with the launch version (instructions inside the file) and add `sitemap.xml`.
+- [ ] Add a 301 redirect in `vercel.json` for every old WordPress address, including all 19 articles.
+- [ ] Real HubSpot Portal and Form IDs in every form, with a test submission received in HubSpot.
+- [ ] Analytics added and allowed in the security policy in `vercel.json` (needs approval).
+- [ ] Gateway drawer routes confirmed against the live Gateway.
+- [ ] Manual keyboard and screen reader pass on every page, and Ben Chutz's visual review.
+- [ ] Confirm the fallback contact email shown on form errors.
