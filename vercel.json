@@ -2,23 +2,460 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": true,
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/disabled-life-innovation-gateway/",
+      "destination": "https://gateway.disabledlifealliance.com/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/119-2/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/119-2/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/360-direct-access/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/360-direct-access/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/a-closed-loop-vibrotactile-system-for-autonomic-regulation-in-autism-spectrum-disorder-asd/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/a-closed-loop-vibrotactile-system-for-autonomic-regulation-in-autism-spectrum-disorder-asd/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/able-impact-fund/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/able-impact-fund/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/adaptation-ventures-2/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/adaptation-ventures-2/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/adaptive-sports-new-england/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/adaptive-sports-new-england/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/affectiq/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/affectiq/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/allyable/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/allyable/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/an-early-adopter-pilot-program-for-the-biomotum-spark-gait-rehabilitation-system/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/an-early-adopter-pilot-program-for-the-biomotum-spark-gait-rehabilitation-system/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/arize-prosthetics-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/arize-prosthetics-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/assistive-technology-development-inc-atdev/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/assistive-technology-development-inc-atdev/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/augmental/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/augmental/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/biomotum-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/biomotum-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/bionit/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/bionit/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/blueberry-technology-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/blueberry-technology-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/brookline-center/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/brookline-center/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/burden-the-bear-llc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/burden-the-bear-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/daivurjnt-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/daivurjnt-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/dephy/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/dephy/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/eleplan/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/eleplan/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/empathytech-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/empathytech-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/enabling-compassionate-use-treatment-of-als-using-the-myoregulator-device/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/enabling-compassionate-use-treatment-of-als-using-the-myoregulator-device/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/evergreen-2/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/evergreen-2/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/fareon-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/fareon-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/firstday-healthcare/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/firstday-healthcare/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/gaitbetter-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/gaitbetter-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/humod-biotech/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/humod-biotech/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/humotech/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/humotech/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/iaccess/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/iaccess/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/iguard/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/iguard/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/improving-eeg-access-for-children-with-autism-through-wides-personalized-digital-preparation/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/improving-eeg-access-for-children-with-autism-through-wides-personalized-digital-preparation/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/janet-l-labreck-consulting-llc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/janet-l-labreck-consulting-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/joyliving-by-onscreen-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/joyliving-by-onscreen-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/justbreathe/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/justbreathe/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/kinemo-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/kinemo-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/leva-capital/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/leva-capital/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/limber-prosthetics/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/limber-prosthetics/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/live-in-motion-foundation/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/live-in-motion-foundation/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/lotus-disability/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/lotus-disability/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/ls-adaptive/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/ls-adaptive/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/medstar-and-gaitbetter/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/medstar-and-gaitbetter/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/mindly-care/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/mindly-care/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/multiplehub/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/multiplehub/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/naqi-logix-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/naqi-logix-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/neuro20/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/neuro20/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/noplex-2/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/noplex-2/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/noplex/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/noplex/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/palta/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/palta/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/participant-assistive-products/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/participant-assistive-products/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/pathable-ai/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/pathable-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/pathmaker-neurosystems-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/pathmaker-neurosystems-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/rcp-venture-capital/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/rcp-venture-capital/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/reed-ai/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/reed-ai/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/reed-ai-naturalistic-intervention-efficacy-study-with-aj-drexel-autism-insititute/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/reed-ai-naturalistic-intervention-efficacy-study-with-aj-drexel-autism-insititute/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/reev/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/reev/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/remarkable/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/remarkable/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/revimo/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/revimo/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/righthear/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/righthear/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/samaritan-partners/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/samaritan-partners/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/sekond-skin-society/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/sekond-skin-society/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/smile-mass/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/smile-mass/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/solica/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/solica/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/springhood-ventures/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/springhood-ventures/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/stairassist-walker-inc/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/stairassist-walker-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/sunstone-health/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/sunstone-health/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/tactus/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/tactus/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/tatum-robotics/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/tatum-robotics/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/teacher-tutor-network-corp-2/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/teacher-tutor-network-corp-2/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/teacher-tutor-network-corp/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/teacher-tutor-network-corp/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/the-solutions-lab/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/the-solutions-lab/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/the-visability-agency/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/the-visability-agency/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/transforming-brain-metabolism-in-autism-a-ucsf-pilot-study-of-microtesla-magnetic-therapy/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/transforming-brain-metabolism-in-autism-a-ucsf-pilot-study-of-microtesla-magnetic-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/universal-safe-magnetic-validation-study-ls-adaptive-hana-fasteners/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/universal-safe-magnetic-validation-study-ls-adaptive-hana-fasteners/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/value-inclusion-proposed-research-paper-bridging-the-capital-gap-for-disability-driven-entrepreneurship/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/value-inclusion-proposed-research-paper-bridging-the-capital-gap-for-disability-driven-entrepreneurship/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/vessl-prosthetics/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/vessl-prosthetics/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/visible-national-trust/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/visible-national-trust/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/waypoint/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/waypoint/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/wide-therapy/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/wide-therapy/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/world-institute-on-disability/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/world-institute-on-disability/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/xmorphe/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/xmorphe/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/listings/xrai/",
+      "destination": "https://gateway.disabledlifealliance.com/listings/xrai/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.hsforms.com; form-action 'self' https://gateway.disabledlifealliance.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.hsforms.com; form-action 'self' https://gateway.disabledlifealliance.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }
