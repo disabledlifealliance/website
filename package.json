@@ -10,7 +10,7 @@
     "test": "npm run check && npm run a11y"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.13.0",
+    "@axe-core/playwright": "4.14.1",
     "html-validate": "10.17.1",
     "playwright": "1.65.2"
   }
