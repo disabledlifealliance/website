@@ -13,9 +13,17 @@ disAbled Life owns this repository and the hosting account. Every change is revi
 
 A draft article is simply an open pull request. Merging it publishes it.
 
-## Editing with Claude
+## Editing with Claude Code or Codex
 
-You can ask Claude (with GitHub connected) to make changes, for example "update the headline on the home page" or "turn these notes into a blog post". Claude follows the rules in [AGENTS.md](AGENTS.md), works on a branch and opens a pull request. You check the preview link and approve it. Claude never publishes on its own.
+Connect your GitHub account and choose `disabledlifealliance/website` in [Claude Code](https://claude.ai/code) or [Codex](https://chatgpt.com/codex). Select only this repository if GitHub asks which repositories to authorize.
+
+Use this prompt for a first edit. Replace the text in brackets with your wording.
+
+```text
+Follow AGENTS.md. Start a new branch from the agreed base. On [page], change “[old text]” to “[new text]”. Run npm test and report the result. Open a draft pull request if the checks pass and give me its preview link when available. Stop before merging.
+```
+
+For a follow-up to an open draft, continue on that draft’s branch. For a separate edit, use `main` as the base. To add a Resources article, use `blog/_template/` and add the entry to `blog/index.html`. Preview the page and merge when you want it to go live.
 
 ## Folder layout
 

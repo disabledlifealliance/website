@@ -1,0 +1,61 @@
+.marketing-home {
+  padding-top: 0;
+}
+
+.home-hero {
+  background: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-16);
+}
+
+.home-hero .eyebrow {
+  color: var(--color-text);
+}
+
+.home-intro {
+  font-size: var(--text-lg);
+  margin-block-end: var(--space-6);
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+}
+
+.home-actions a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+.home-section {
+  padding-block-start: var(--space-8);
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-6);
+}
+
+.audience-card h3 {
+  margin-block-start: 0;
+}
+
+.audience-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  margin-block-start: auto;
+}

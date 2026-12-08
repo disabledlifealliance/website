@@ -8,6 +8,7 @@
     <link rel="canonical" href="https://disabledlifealliance.com/">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/marketing.css">
     <link rel="stylesheet" href="/assets/css/gateway-drawer.css">
   </head>
   <body>
@@ -19,20 +20,63 @@
           <ul>
             <li><a href="/" aria-current="page">Home</a></li>
             <li><a href="/blog/">Resources</a></li>
+            <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
       </div>
     </header>
-    <main id="main">
-      <div class="container">
-        <p class="eyebrow">Starter page</p>
-        <h1>disAbled Life Alliance</h1>
-        <div class="reading">
-          <p>This is a placeholder that shows the shared styles, header, footer and Gateway drawer working together. Replace it with the real home page.</p>
-          <p><a class="button" href="/contact/">Get in touch</a></p>
+    <main id="main" class="marketing-home">
+      <section class="home-hero" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="reading">
+            <p class="eyebrow">disAbled Life Alliance</p>
+            <h1 id="hero-heading">Where disability innovation advances</h1>
+            <p class="home-intro">We connect people building solutions for disability and aging in place with the funders, partners, and resources that can help them grow.</p>
+            <div class="home-actions">
+              <a class="button" href="https://gateway.disabledlifealliance.com/">Explore the Gateway</a>
+              <a href="#who-we-help">Find your path</a>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section class="container home-section" aria-labelledby="who-we-help">
+        <h2 id="who-we-help" tabindex="-1">Who we help</h2>
+        <div class="audience-grid">
+          <section class="audience-card">
+            <h3>Innovators</h3>
+            <p>Tell us what you’re building and what kind of support would help you take the next step.</p>
+            <a href="/contact/">Get in touch as an innovator</a>
+          </section>
+          <section class="audience-card">
+            <h3>Capital providers</h3>
+            <p>Talk with us about supporting innovations that improve access and independence.</p>
+            <a href="/contact/">Get in touch as a capital provider</a>
+          </section>
+          <section class="audience-card">
+            <h3>Partners</h3>
+            <p>Connect your team’s expertise, networks, or programs with people working on disability innovation.</p>
+            <a href="/contact/">Get in touch as a partner</a>
+          </section>
+        </div>
+      </section>
+
+      <section class="container home-section" aria-labelledby="our-work">
+        <div class="reading">
+          <h2 id="our-work">How we help</h2>
+          <p>The Alliance brings innovators, funders, and partners together. The Innovation Gateway gives people a place to discover solutions and learn about the teams behind them.</p>
+          <p><a href="/about/">Learn about disAbled Life Alliance</a></p>
+        </div>
+      </section>
+
+      <section class="container home-section" aria-labelledby="home-resources">
+        <div class="reading">
+          <h2 id="home-resources">Resources</h2>
+          <p>Read updates and articles about disability and aging-in-place innovation.</p>
+          <p><a href="/blog/">Browse Resources</a></p>
+        </div>
+      </section>
     </main>
     <footer class="site-footer on-dark">
       <div class="container">
