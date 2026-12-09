@@ -59,7 +59,7 @@
       var hutk = cookie("hubspotutk");
       if (hutk) body.context.hutk = hutk;
       if (consent !== null) {
-        body.legalConsentOptions = { consent: { consentToProcess: consent, text: (form.getAttribute("data-consent-text") || "I agree to allow disAbled Life to store and process my personal data.") } };
+        body.legalConsentOptions = { consent: { consentToProcess: consent, text: (form.getAttribute("data-consent-text") || "I agree to allow disAbled Life Alliance to store and process my personal data.") } };
       }
 
       if (submit) submit.disabled = true;
