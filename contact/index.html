@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact | disAbled Life Alliance</title>
-    <meta name="description" content="Contact disAbled Life about innovation, funding, partnerships or membership.">
+    <meta name="description" content="Contact disAbled Life Alliance about innovation, funding, partnerships or membership.">
     <link rel="canonical" href="https://disabledlifealliance.com/contact/">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
@@ -28,8 +28,8 @@
       <div class="container reading">
         <h1>Contact us</h1>
         <p>All fields are required unless marked optional.</p>
-        <!-- Example HubSpot form. Replace PORTAL_ID and FORM_ID with the real values from HubSpot. -->
-        <form data-hubspot-portal="PORTAL_ID" data-hubspot-form="FORM_ID" data-fallback-email="info@disabledlifealliance.com" novalidate>
+        <!-- HubSpot form "Contact Us" (portal 245914831). Field names match HubSpot internal property names. -->
+        <form data-hubspot-portal="245914831" data-hubspot-form="a6b6ed3d-dc3a-444c-b1bc-8a56a78dbe29" novalidate>
           <div class="form-field">
             <label for="firstname">First name</label>
             <input id="firstname" name="firstname" type="text" autocomplete="given-name" required>
@@ -43,8 +43,8 @@
             <input id="email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="form-field">
-            <label for="message">Message (optional)</label>
-            <textarea id="message" name="message" rows="6"></textarea>
+            <label for="message">Message</label>
+            <textarea id="message" name="website_contact_us_form_message" rows="6" required></textarea>
           </div>
           <div class="form-trap" aria-hidden="true">
             <label for="website">Leave this field empty</label>
@@ -52,12 +52,12 @@
           </div>
           <div class="form-check">
             <input id="consent" name="consent" type="checkbox" required>
-            <label for="consent">I agree to let disAbled Life store my details to reply to me.</label>
+            <label for="consent">I agree to let disAbled Life Alliance store my details to reply to me.</label>
           </div>
           <button class="button" type="submit">Send message</button>
           <div class="form-status" role="status" aria-live="polite"></div>
         </form>
-        <noscript><p>This form needs JavaScript. You can email us at <a href="mailto:info@disabledlifealliance.com">info@disabledlifealliance.com</a> instead.</p></noscript>
+        <noscript><p>This form needs JavaScript. Please turn on JavaScript in your browser to send us a message.</p></noscript>
       </div>
     </main>
     <footer class="site-footer on-dark">

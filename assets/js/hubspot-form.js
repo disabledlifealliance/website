@@ -59,7 +59,7 @@
       var hutk = cookie("hubspotutk");
       if (hutk) body.context.hutk = hutk;
       if (consent !== null) {
-        body.legalConsentOptions = { consent: { consentToProcess: consent, text: (form.getAttribute("data-consent-text") || "I agree to allow disAbled Life to store and process my personal data.") } };
+        body.legalConsentOptions = { consent: { consentToProcess: consent, text: (form.getAttribute("data-consent-text") || "I agree to allow disAbled Life Alliance to store and process my personal data.") } };
       }
 
       if (submit) submit.disabled = true;
@@ -74,7 +74,7 @@
         setStatus(box, "success", form.getAttribute("data-success") || "Thank you. We've received your message.");
         form.reset();
       }).catch(function () {
-        setStatus(box, "error", "Sorry, that didn't go through. Please try again, or email us at " + (form.getAttribute("data-fallback-email") || "info@disabledlifealliance.com") + ".");
+        setStatus(box, "error", "Sorry, that didn't go through. Please check your connection and try again in a few minutes.");
       }).then(function () {
         if (submit) submit.disabled = false;
         if (box) { box.setAttribute("tabindex", "-1"); box.focus(); }
