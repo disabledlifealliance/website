@@ -73,15 +73,16 @@
         <div class="reading newsletter-card">
           <h2 id="newsletter" tabindex="-1">Newsletter signup</h2>
           <p>Get email updates from disAbled Life Alliance about disability innovation, resources, and news.</p>
+          <p>Both fields are required.</p>
           <p id="newsletter-preview-note"><strong>Review preview.</strong> Use a test email address. This demo keeps your entry on this page.</p>
           <form method="post" aria-labelledby="newsletter" aria-describedby="newsletter-preview-note" data-newsletter-preview>
             <div class="form-field">
-              <label for="newsletter-email">Email address (required)</label>
+              <label for="newsletter-email">Email address</label>
               <input id="newsletter-email" name="email" type="email" autocomplete="email" required>
             </div>
             <label class="form-check newsletter-consent">
               <input id="newsletter-consent" name="consent" type="checkbox" required>
-              <span>I agree to receive the disAbled Life Alliance newsletter by email (required).</span>
+              <span>I agree to receive the disAbled Life Alliance newsletter by email.</span>
             </label>
             <button class="button" type="submit" disabled>Try newsletter signup</button>
             <p class="newsletter-status" role="status" aria-atomic="true"></p>
