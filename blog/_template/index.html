@@ -8,18 +8,40 @@
     <link rel="canonical" href="https://disabledlifealliance.com/blog/_template/">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/marketing.css">
     <link rel="stylesheet" href="/assets/css/gateway-drawer.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="container">
-        <a href="/">disAbled Life</a>
+        <a href="/" class="site-brand"><img src="/assets/img/disAbled-life-logo.png" alt="disAbled Life Alliance home"></a>
         <nav class="site-nav" aria-label="Main">
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/blog/">Resources</a></li>
+          <ul class="nav-list">
+            <li>
+              <details class="nav-group" name="main-navigation">
+                <summary>Who We Help</summary>
+                <ul class="nav-group-list">
+                  <li><a href="/innovators/">Innovators</a></li>
+                  <li><a href="/capital-providers/">Capital providers</a></li>
+                  <li><a href="/partners/">Partners</a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="nav-group" name="main-navigation">
+                <summary>Our Model</summary>
+                <ul class="nav-group-list">
+                  <li><a href="/alliance/">Alliance</a></li>
+                  <li><a href="https://gateway.disabledlifealliance.com/">Innovation Gateway</a></li>
+                  <li><a href="/foundation/">Foundation</a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a href="/blog/" aria-current="page">Resources</a></li>
+            <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
+            <li class="nav-gateway"><a href="https://gateway.disabledlifealliance.com/">Explore the Gateway</a></li>
           </ul>
         </nav>
       </div>
@@ -31,7 +53,7 @@
       3. Add a link to the article at the top of /blog/index.html.
       4. Open a pull request. The preview link is the draft. Merging it publishes the article.
     -->
-    <main id="main">
+    <main id="main" tabindex="-1">
       <article class="container reading">
         <p class="eyebrow">Category <!-- EDIT --></p>
         <h1>Article title goes here <!-- EDIT --></h1>
@@ -53,6 +75,7 @@
         <p>&copy; disAbled Life Alliance</p>
       </div>
     </footer>
+    <script src="/assets/js/site-nav.js" defer></script>
     <script src="/assets/js/gateway-drawer.js" defer></script>
   </body>
 </html>

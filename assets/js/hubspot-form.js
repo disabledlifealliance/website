@@ -33,11 +33,19 @@
     var formId = form.getAttribute("data-hubspot-form");
     var box = form.querySelector(".form-status");
     var submit = form.querySelector('[type="submit"]');
+    var reviewOnly = form.hasAttribute("data-review-only");
     if (!portal || !formId) return;
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       if (!form.reportValidity()) return; // browser shows which field needs fixing
+
+      if (reviewOnly) {
+        form.reset();
+        setStatus(box, "success", "Test complete. No message was sent.");
+        if (box) { box.setAttribute("tabindex", "-1"); box.focus(); }
+        return;
+      }
 
       var trap = form.querySelector('[name="website"]');
       if (trap && trap.value) { setStatus(box, "success", "Thank you. We've received your message."); form.reset(); return; }
@@ -59,7 +67,7 @@
       var hutk = cookie("hubspotutk");
       if (hutk) body.context.hutk = hutk;
       if (consent !== null) {
-        body.legalConsentOptions = { consent: { consentToProcess: consent, text: (form.getAttribute("data-consent-text") || "I agree to allow disAbled Life to store and process my personal data.") } };
+        body.legalConsentOptions = { consent: { consentToProcess: consent, text: (form.getAttribute("data-consent-text") || "I agree to allow disAbled Life Alliance to store and process my personal data.") } };
       }
 
       if (submit) submit.disabled = true;
@@ -74,12 +82,13 @@
         setStatus(box, "success", form.getAttribute("data-success") || "Thank you. We've received your message.");
         form.reset();
       }).catch(function () {
-        setStatus(box, "error", "Sorry, that didn't go through. Please try again, or email us at " + (form.getAttribute("data-fallback-email") || "info@disabledlifealliance.com") + ".");
+        setStatus(box, "error", "Sorry, that didn't go through. Please check your connection and try again in a few minutes.");
       }).then(function () {
         if (submit) submit.disabled = false;
         if (box) { box.setAttribute("tabindex", "-1"); box.focus(); }
       });
     });
+    if (reviewOnly && submit) submit.disabled = false;
   }
 
   function init() { Array.prototype.forEach.call(document.querySelectorAll("form[data-hubspot-portal]"), wire); }
