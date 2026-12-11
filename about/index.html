@@ -4,35 +4,75 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About | disAbled Life Alliance</title>
-    <meta name="description" content="Learn how disAbled Life Alliance brings innovators, funders, and partners together to advance disability innovation.">
+    <meta name="description" content="disAbled Life connects disability innovators with capital providers, strategic partners, expertise, and other resources.">
     <link rel="canonical" href="https://disabledlifealliance.com/about/">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/marketing.css">
     <link rel="stylesheet" href="/assets/css/gateway-drawer.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="container">
-        <a href="/">disAbled Life</a>
+        <a href="/" class="site-brand"><img src="/assets/img/disAbled-life-logo.png" alt="disAbled Life Alliance home"></a>
         <nav class="site-nav" aria-label="Main">
-          <ul>
-            <li><a href="/">Home</a></li>
+          <ul class="nav-list">
+            <li>
+              <details class="nav-group" name="main-navigation">
+                <summary>Who We Help</summary>
+                <ul class="nav-group-list">
+                  <li><a href="/innovators/">Innovators</a></li>
+                  <li><a href="/capital-providers/">Capital providers</a></li>
+                  <li><a href="/partners/">Partners</a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="nav-group" name="main-navigation">
+                <summary>Our Model</summary>
+                <ul class="nav-group-list">
+                  <li><a href="/alliance/">Alliance</a></li>
+                  <li><a href="https://gateway.disabledlifealliance.com/">Innovation Gateway</a></li>
+                  <li><a href="/foundation/">Foundation</a></li>
+                </ul>
+              </details>
+            </li>
             <li><a href="/blog/">Resources</a></li>
             <li><a href="/about/" aria-current="page">About</a></li>
             <li><a href="/contact/">Contact</a></li>
+            <li class="nav-gateway"><a href="https://gateway.disabledlifealliance.com/">Explore the Gateway</a></li>
           </ul>
         </nav>
       </div>
     </header>
-    <main id="main">
-      <div class="container reading">
-        <h1>About disAbled Life Alliance</h1>
-        <p>disAbled Life Alliance brings together people who are developing solutions for disability and aging in place and the funders and partners who can help those solutions reach more people.</p>
-        <h2>What we do</h2>
-        <p>We help innovators identify what they need next, whether that’s funding, a research partner, or support to put a solution into practice. We also help funders and partners understand where their support can make a difference.</p>
-        <h2>How to get involved</h2>
-        <p>If you’re building a solution, funding innovation, or bringing expertise to the field, <a href="/contact/">contact disAbled Life Alliance</a> to tell us what you’re working on.</p>
+    <main id="main" tabindex="-1" class="marketing-home">
+      <section class="page-hero on-dark" aria-labelledby="page-heading">
+        <div class="container">
+          <div class="reading">
+            <p class="eyebrow">About</p>
+            <h1 id="page-heading">Our story</h1>
+            <p class="home-intro">disAbled Life connects disability innovators with capital providers, strategic partners, expertise, and other resources.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="container home-section">
+        <div class="reading">
+          <section>
+            <h2>Our mission</h2>
+            <p>We help advance disability innovation by connecting promising solutions with relevant capital, partnerships, expertise, and support.</p>
+          </section>
+          <section>
+            <h2>Our vision</h2>
+            <p>We envision a world where people with disabilities have the access and support they need to thrive.</p>
+          </section>
+          <section>
+            <h2>One ecosystem, three functions</h2>
+            <p>The <a href="/alliance/">Alliance</a> provides advisory support. The <a href="https://gateway.disabledlifealliance.com/">Innovation Gateway</a> helps people discover opportunities. The <a href="/foundation/">Foundation</a> focuses on philanthropic support.</p>
+          </section>
+          <p><a class="button" href="/contact/">Get in touch with disAbled Life</a></p>
+        </div>
       </div>
     </main>
     <footer class="site-footer on-dark">
@@ -40,6 +80,7 @@
         <p>&copy; disAbled Life Alliance</p>
       </div>
     </footer>
+    <script src="/assets/js/site-nav.js" defer></script>
     <script src="/assets/js/gateway-drawer.js" defer></script>
   </body>
 </html>

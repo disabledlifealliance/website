@@ -4,45 +4,99 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Resources | disAbled Life Alliance</title>
-    <meta name="description" content="Articles and news from disAbled Life on disability and aging-in-place innovation.">
+    <meta name="description" content="Read updates and stories from the disAbled Life community about disability and aging-in-place innovation.">
     <link rel="canonical" href="https://disabledlifealliance.com/blog/">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
+    <link rel="stylesheet" href="/assets/css/marketing.css">
     <link rel="stylesheet" href="/assets/css/gateway-drawer.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="container">
-        <a href="/">disAbled Life</a>
+        <a href="/" class="site-brand"><img src="/assets/img/disAbled-life-logo.png" alt="disAbled Life Alliance home"></a>
         <nav class="site-nav" aria-label="Main">
-          <ul>
-            <li><a href="/">Home</a></li>
+          <ul class="nav-list">
+            <li>
+              <details class="nav-group" name="main-navigation">
+                <summary>Who We Help</summary>
+                <ul class="nav-group-list">
+                  <li><a href="/innovators/">Innovators</a></li>
+                  <li><a href="/capital-providers/">Capital providers</a></li>
+                  <li><a href="/partners/">Partners</a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="nav-group" name="main-navigation">
+                <summary>Our Model</summary>
+                <ul class="nav-group-list">
+                  <li><a href="/alliance/">Alliance</a></li>
+                  <li><a href="https://gateway.disabledlifealliance.com/">Innovation Gateway</a></li>
+                  <li><a href="/foundation/">Foundation</a></li>
+                </ul>
+              </details>
+            </li>
             <li><a href="/blog/" aria-current="page">Resources</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
+            <li class="nav-gateway"><a href="https://gateway.disabledlifealliance.com/">Explore the Gateway</a></li>
           </ul>
         </nav>
       </div>
     </header>
-    <main id="main">
-      <div class="container">
-        <h1>Resources</h1>
-        <p class="reading">Articles and news from disAbled Life on disability and aging-in-place innovation.</p>
-        <ul class="reading">
-          <!-- ARTICLE LIST: newest first. Copy one <li> per article. -->
-          <li>
-            <a href="/blog/exploring-the-innovation-gateway/">Exploring the Innovation Gateway</a><br>
-            <time datetime="2026-12-08">December 8, 2026</time> · Guide
-          </li>
-        </ul>
-      </div>
+    <main id="main" tabindex="-1" class="marketing-home">
+      <section class="page-hero on-dark" aria-labelledby="page-heading">
+        <div class="container">
+          <div class="reading">
+            <p class="eyebrow">Resources</p>
+            <h1 id="page-heading">News, updates and stories</h1>
+            <p class="home-intro">Read updates and stories from the disAbled Life community about disability and aging-in-place innovation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container home-section" aria-labelledby="latest-articles">
+        <div class="reading">
+          <h2 id="latest-articles">Latest articles</h2>
+          <ul>
+            <li>
+              <a href="/blog/exploring-the-innovation-gateway/">Exploring the Innovation Gateway</a><br>
+              <time datetime="2026-12-08">December 8, 2026</time> &middot; Guide
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="container home-section">
+        <div class="reading newsletter-card">
+          <h2 id="newsletter" tabindex="-1">Newsletter signup</h2>
+          <p>Get email updates from disAbled Life Alliance about disability innovation, resources, and news.</p>
+          <p id="newsletter-preview-note"><strong>Review preview.</strong> Use a test email address. This demo keeps your entry on this page.</p>
+          <form method="post" aria-labelledby="newsletter" aria-describedby="newsletter-preview-note" data-newsletter-preview>
+            <div class="form-field">
+              <label for="newsletter-email">Email address (required)</label>
+              <input id="newsletter-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <label class="form-check newsletter-consent">
+              <input id="newsletter-consent" name="consent" type="checkbox" required>
+              <span>I agree to receive the disAbled Life Alliance newsletter by email (required).</span>
+            </label>
+            <button class="button" type="submit" disabled>Try newsletter signup</button>
+            <p class="newsletter-status" role="status" aria-atomic="true"></p>
+          </form>
+          <p data-newsletter-inactive>Turn on JavaScript to try newsletter signup in this preview.</p>
+        </div>
+      </section>
     </main>
     <footer class="site-footer on-dark">
       <div class="container">
         <p>&copy; disAbled Life Alliance</p>
       </div>
     </footer>
+    <script src="/assets/js/site-nav.js" defer></script>
+    <script src="/assets/js/newsletter-preview.js" defer></script>
     <script src="/assets/js/gateway-drawer.js" defer></script>
   </body>
 </html>
