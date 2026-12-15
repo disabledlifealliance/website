@@ -13,10 +13,16 @@
   To hide the drawer on a page, add data-gateway-drawer="off" to that page's <html> tag.
 
   How it behaves:
-  - 768px wide and up: the tab (side tab on the right; a bottom bar on screens under 500px tall) is a button
-    that opens a modal <dialog> about 90% of the window wide. The dialog holds one <iframe> showing the
-    Gateway, created on first open (not at page load). "Expand" opens the full Gateway page in this tab.
-  - Under 768px: no panel. The bar is a plain link to the Gateway.
+  - The tab is a button that opens a modal <dialog>. The dialog holds one <iframe> showing the Gateway,
+    created on first open (not at page load). "Expand" opens the full Gateway page in this tab.
+  - 768px wide and up (and at least 500px tall): a side tab on the right; the panel is about 90% of the
+    window wide and slides in from the right.
+  - Phones (under 768px wide) and short screens (under 500px tall): a bar on the bottom edge with a handle;
+    the panel is a sheet that slides up. The bar can be tapped, or dragged up; the bar on the open sheet
+    can be tapped, or dragged down. Dragging is an extra: every action also works with a tap, the keyboard
+    and a screen reader (WCAG 2.5.7).
+  - Closing slides the panel back the way it came, at the opening speed. With motion turned off on the
+    device there are no slides.
   - Messages from the Gateway inside the frame are accepted only from the Gateway's own origin and only
     when event.data.source is "dla-gateway":
       { type: "ready", path: "/listings/x/?q=1" }  points Expand at that page
@@ -72,6 +78,7 @@
   }
   function chevron() { return icon("gw-chev", "0 0 16 16", [["path", { d: "M10 3.5L5.5 8 10 12.5" }]], "2"); }
   function tabInner(node) {
+    node.appendChild(el("span", { "class": "gw-grip", "aria-hidden": "true" })); // the handle; shown on the bottom bar only
     node.appendChild(gridIcon());
     node.appendChild(el("span", { "class": "gw-tab-label" }, "Gateway"));
     node.appendChild(chevron());
@@ -81,9 +88,6 @@
   function build() {
     if (typeof HTMLDialogElement === "undefined") return; // very old browsers: no drawer, nothing breaks
 
-    // Phones: a plain link to the Gateway. Wider screens: a button that opens the panel.
-    // Both exist; the CSS shows exactly one, so only one is ever in the tab order.
-    var link = tabInner(el("a", { "class": "gw-tab gw-tab-link", href: home }));
     var tab = tabInner(el("button", { type: "button", "class": "gw-tab gw-tab-button", "aria-haspopup": "dialog", "aria-expanded": "false", "aria-controls": "gw-drawer" }));
 
     var dialog = el("dialog", { id: "gw-drawer", "class": "gw-drawer", "aria-labelledby": "gw-title" });
@@ -116,7 +120,6 @@
 
     // A named landmark around the tab, so it is easy to find and not stray content outside the page regions.
     var nav = el("nav", { "class": "gw-nav", "aria-label": "Innovation Gateway" });
-    nav.appendChild(link);
     nav.appendChild(tab);
     document.body.appendChild(nav);
     document.body.appendChild(dialog);
@@ -130,32 +133,126 @@
       body.appendChild(frame);
     }
 
+    // ---- Motion. One state class at a time on the dialog; the CSS holds the animations. ----
+    var ANIMS = { "gw-opening": ["gw-in-right", "gw-in-up"], "gw-closing": ["gw-out-right", "gw-out-down"], "gw-settling": ["gw-settle"] };
+    var STATES = ["gw-opening", "gw-closing", "gw-settling", "gw-dragging"];
+    var cancelRun = null; // stops the wait for the current animation, without its "done" step
+    var closing = false;
+    function clearStates() { STATES.forEach(function (c) { dialog.classList.remove(c); }); }
+    // Adds the class, waits for its animation to end, then runs done() and removes the class.
+    // With motion turned off there is no animation, so done() runs at once.
+    function run(cls, done) {
+      if (cancelRun) cancelRun();
+      clearStates();
+      dialog.classList.add(cls);
+      var finished = false, timer = 0;
+      function stop() { finished = true; window.clearTimeout(timer); dialog.removeEventListener("animationend", onEnd); dialog.removeEventListener("animationcancel", onEnd); cancelRun = null; }
+      function finish() {
+        if (finished) return;
+        stop();
+        if (done) done(); // closes the dialog before the class goes, so the panel never jumps back
+        dialog.classList.remove(cls);
+        dialog.style.removeProperty("--gw-drag-y");
+      }
+      function onEnd(e) { if (e.target === dialog && ANIMS[cls].indexOf(e.animationName) !== -1) finish(); }
+      cancelRun = stop;
+      var name = window.getComputedStyle(dialog).animationName;
+      if (!name || name === "none") { finish(); return; }
+      dialog.addEventListener("animationend", onEnd);
+      dialog.addEventListener("animationcancel", onEnd);
+      timer = window.setTimeout(finish, 700); // safety net: never leave the panel half open
+    }
+
     function open() {
+      if (dialog.open) return;
       ensureFrame();
       dialog.showModal();
       tab.setAttribute("aria-expanded", "true");
+      run("gw-opening");
     }
+    function closeNow() { closing = false; if (dialog.open) dialog.close(); }
     function shut() {
-      if (dialog.open) dialog.close();
+      if (!dialog.open || closing) return;
+      closing = true;
+      run("gw-closing", closeNow);
     }
-    tab.addEventListener("click", open);
+    var skipClick = false; // the click that can follow a drag is not a tap
+    tab.addEventListener("click", function () { if (skipClick) { skipClick = false; return; } open(); });
     close.addEventListener("click", shut);
-    travel.addEventListener("click", shut);
-    // Same breakpoint as the CSS: under 48em (768px) the panel is hidden and the phone link is shown.
-    var phone = window.matchMedia("(max-width: 47.99em)");
+    travel.addEventListener("click", function () { if (skipClick) { skipClick = false; return; } shut(); });
+    // Escape: slide closed, like the buttons. (If the browser closes the dialog itself, "close" below tidies up.)
+    dialog.addEventListener("cancel", function (e) { e.preventDefault(); shut(); });
     dialog.addEventListener("close", function () {
+      if (dialog.open) return; // a late event from an earlier close; the panel has been opened again since
+      if (cancelRun) cancelRun();
+      clearStates();
+      dialog.style.removeProperty("--gw-drag-y");
+      closing = false;
       tab.setAttribute("aria-expanded", "false");
-      (phone.matches ? link : tab).focus();
+      tab.focus();
     });
-    // If the window narrows to phone size while the panel is open (a phone turned upright), the CSS hides
-    // the panel, but a modal dialog would still make the whole page inert. Close it; focus goes to the link.
-    function onPhoneChange() { if (phone.matches) shut(); }
-    if (phone.addEventListener) phone.addEventListener("change", onPhoneChange);
-    else if (phone.addListener) phone.addListener(onPhoneChange);
     // Clicking the dimmed area outside the panel closes it.
     dialog.addEventListener("click", function (e) {
       if (e.target === dialog) shut();
     });
+
+    // ---- Dragging the bottom bar (same screens as the CSS bottom bar). ----
+    // Drag the page's bar up to pull the sheet open; drag the bar on the open sheet down to push it shut.
+    // The sheet follows the finger and, on release, slides to whichever end the drag was heading for.
+    var bottomBar = window.matchMedia("(max-width: 47.99em), (max-height: 31.24em)");
+    var drag = null;
+    function restY() { return Math.max(0, dialog.offsetHeight - tab.offsetHeight); } // closed: only the bar showing
+    function onDragMove(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dy = e.clientY - drag.y0;
+      if (!drag.active) {
+        if (drag.opening ? dy > -8 : dy < 8) return; // not a drag yet; it may still be a tap
+        drag.active = true;
+        if (cancelRun) cancelRun();
+        clearStates();
+        dialog.style.setProperty("--gw-drag-y", drag.opening ? "100%" : "0px");
+        dialog.classList.add("gw-dragging");
+        if (drag.opening) {
+          ensureFrame();
+          dialog.showModal();
+          tab.setAttribute("aria-expanded", "true");
+        }
+        drag.rest = restY();
+      }
+      var y = Math.min(drag.rest, Math.max(0, (drag.opening ? drag.rest : 0) + dy));
+      var dt = e.timeStamp - drag.t;
+      if (dt > 0) drag.v = (e.clientY - drag.lastY) / dt; // pixels per millisecond; up is negative
+      drag.lastY = e.clientY; drag.t = e.timeStamp; drag.y = y;
+      dialog.style.setProperty("--gw-drag-y", y + "px");
+      if (e.cancelable) e.preventDefault();
+    }
+    function onDragEnd(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      window.removeEventListener("pointermove", onDragMove, true);
+      window.removeEventListener("pointerup", onDragEnd, true);
+      window.removeEventListener("pointercancel", onDragEnd, true);
+      var d = drag; drag = null;
+      if (!d.active) return; // a tap: the click handlers above do the work
+      skipClick = true;
+      window.setTimeout(function () { skipClick = false; }, 350);
+      var part = d.rest ? d.y / d.rest : 0; // 0 = fully open, 1 = closed
+      var toOpen;
+      if (e.type !== "pointercancel" && Math.abs(d.v) > 0.4) toOpen = d.v < 0; // a flick decides
+      else toOpen = d.opening ? part < 0.85 : part < 0.25;
+      if (toOpen) run("gw-settling");
+      else { closing = true; run("gw-closing", closeNow); }
+    }
+    function dragFrom(handle, opening) {
+      handle.addEventListener("pointerdown", function (e) {
+        if (drag || !bottomBar.matches || e.button > 0) return;
+        if (opening ? dialog.open : closing) return;
+        drag = { id: e.pointerId, opening: opening, active: false, y0: e.clientY, lastY: e.clientY, t: e.timeStamp, v: 0, y: 0, rest: 0 };
+        window.addEventListener("pointermove", onDragMove, true);
+        window.addEventListener("pointerup", onDragEnd, true);
+        window.addEventListener("pointercancel", onDragEnd, true);
+      });
+    }
+    if (window.PointerEvent) { dragFrom(tab, true); dragFrom(travel, false); }
 
     // Messages from the Gateway running inside the frame.
     window.addEventListener("message", function (e) {

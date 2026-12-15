@@ -49,7 +49,7 @@ for (const vp of [{ name: "desktop", width: 1280, height: 800 }, { name: "phone"
     await page.goto(base + path);
     for (const state of ["closed", "open"]) {
       if (state === "open") {
-        // Under 768px the tab is a plain link to the Gateway and there is no panel to open.
+        // The tab is a button at every size: a side tab on desktop, a bottom bar that opens a sheet on phones.
         const tab = page.locator("button.gw-tab-button");
         if (!(await tab.count()) || !(await tab.isVisible())) continue;
         await tab.click();
@@ -66,7 +66,7 @@ for (const vp of [{ name: "desktop", width: 1280, height: 800 }, { name: "phone"
         console.error(`\n${vp.name} ${path} (drawer ${state}):`);
         for (const v of r.violations) console.error(`  - ${v.id}: ${v.help} (${v.nodes.length} element(s)) ${v.helpUrl}`);
       }
-      if (state === "open") await page.keyboard.press("Escape");
+      if (state === "open") { await page.keyboard.press("Escape"); await page.waitForSelector(".gw-drawer:not([open])", { state: "attached" }); }
     }
   }
   await context.close();
@@ -74,4 +74,4 @@ for (const vp of [{ name: "desktop", width: 1280, height: 800 }, { name: "phone"
 await browser.close();
 server.close();
 if (failures) { console.error(`\n${failures} accessibility problem(s) found.`); process.exit(1); }
-console.log(`No automated accessibility problems on ${pages.length} pages (desktop and phone; drawer closed, and open where the screen is wide enough for the panel).`);
+console.log(`No automated accessibility problems on ${pages.length} pages (desktop and phone; Gateway drawer closed and open).`);
