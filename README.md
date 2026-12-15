@@ -35,7 +35,7 @@ For a follow-up to an open draft, continue on that draft’s branch. For a separ
 | `docs/articles.md` | How to add, edit and publish articles and newsletters. |
 | `assets/css/tokens.css` | Colors, fonts and spacing shared with the Innovation Gateway. Change these values only here. |
 | `assets/css/base.css` | Shared page styles. |
-| `assets/css/gateway-drawer.css`, `assets/js/gateway-drawer.js` | The orange "Gateway" tab and drawer (Ben C's design, 15 December 2026). On screens 768px and wider it opens the real Gateway in a panel (an iframe); on phones it links to the Gateway. How it works and the message contract with the Gateway are described at the top of the script. Coordinate changes with the Gateway team. |
+| `assets/css/gateway-drawer.css`, `assets/js/gateway-drawer.js` | The orange "Gateway" tab and drawer (Ben C's design, 15 December 2026). It is on every page and opens the real Gateway in a panel (an iframe): a side panel on screens 768px and wider, a sheet that slides up from a bottom bar on phones. How it works and the message contract with the Gateway are described at the top of the script. Coordinate changes with the Gateway team. |
 | `assets/js/latest-newsletters.js` | Shows the three newest items of any type on the home page, read from the list in `blog/index.html`. |
 | `assets/js/hubspot-form.js` | Sends contact and newsletter forms to HubSpot. |
 | `assets/fonts/` | Self-hosted fonts (Lexend for headings, Atkinson Hyperlegible Next for body text), both under the SIL Open Font License. |
