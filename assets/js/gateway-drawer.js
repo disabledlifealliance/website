@@ -132,10 +132,17 @@
     }
     tab.addEventListener("click", open);
     close.addEventListener("click", shut);
+    // Same breakpoint as the CSS: under 48em (768px) the panel is hidden and the phone link is shown.
+    var phone = window.matchMedia("(max-width: 47.99em)");
     dialog.addEventListener("close", function () {
       tab.setAttribute("aria-expanded", "false");
-      tab.focus();
+      (phone.matches ? link : tab).focus();
     });
+    // If the window narrows to phone size while the panel is open (a phone turned upright), the CSS hides
+    // the panel, but a modal dialog would still make the whole page inert. Close it; focus goes to the link.
+    function onPhoneChange() { if (phone.matches) shut(); }
+    if (phone.addEventListener) phone.addEventListener("change", onPhoneChange);
+    else if (phone.addListener) phone.addListener(onPhoneChange);
     // Clicking the dimmed area outside the panel closes it.
     dialog.addEventListener("click", function (e) {
       if (e.target === dialog) shut();
@@ -144,7 +151,7 @@
     // Messages from the Gateway running inside the frame.
     window.addEventListener("message", function (e) {
       if (e.origin !== origin) return;
-      if (frame && e.source !== frame.contentWindow) return;
+      if (!frame || e.source !== frame.contentWindow) return;
       var d = e.data;
       if (!d || typeof d !== "object" || d.source !== "dla-gateway") return;
       if (d.type === "ready") {

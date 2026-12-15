@@ -36,6 +36,10 @@
 .gw-ico { width: 20px; height: 20px; flex: none; }
 .gw-chev { width: 14px; height: 14px; flex: none; }
 .gw-tab-button[aria-expanded="true"] { visibility: hidden; }
+/* No transitions on the tab, so it is visible again the moment the panel closes and can take focus back.
+   (Under reduced motion base.css gives every element a 0.01ms transition, which would keep it hidden
+   for a frame and lose the focus return.) */
+.gw-tab, .gw-tab * { transition-property: none; }
 
 /* Wide and tall enough: side tab, as in Ben C's design. */
 .gw-tab-link { display: none; }
@@ -107,6 +111,9 @@
 }
 .gw-drawer[open] { display: flex; flex-direction: column; }
 .gw-drawer::backdrop { background: rgb(8 24 30 / 0.5); }
+/* While the panel is open the page behind doesn't scroll (wheeling over the dimmed area did scroll it).
+   scrollbar-gutter keeps the scrollbar's space, so the page doesn't jump sideways. */
+html:has(.gw-drawer:modal) { overflow: hidden; scrollbar-gutter: stable; }
 
 .gw-head {
   position: relative; flex: none;
@@ -137,10 +144,13 @@
 .gw-close-ico { width: 18px; height: 18px; }
 .gw-drawer :is(a, button):focus-visible { outline: 3px solid var(--gwp-accent); outline-offset: 3px; }
 
-.gw-body { position: relative; flex: 1; min-height: 0; background: var(--gwp-bg); }
-.gw-loading { margin: 0; padding: var(--space-6) clamp(1rem, 3vw, 2.5rem); color: var(--gwp-ink-2); }
+/* The loading line sits above the frame, not under it, so its link can be clicked and focused if the
+   Gateway does not load. It is hidden when the Gateway reports "ready", and the frame then fills the panel. */
+.gw-body { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--gwp-bg); }
+.gw-loading { flex: none; margin: 0; padding: var(--space-3) clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid var(--gwp-line); color: var(--gwp-ink-2); }
+.gw-loading[hidden] { display: none; }
 .gw-loading a { color: var(--gwp-accent); }
-.gw-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+.gw-frame { display: block; flex: 1; min-height: 0; width: 100%; border: 0; background: transparent; }
 
 @media (prefers-reduced-motion: no-preference) {
   .gw-drawer[open] { animation: gw-in-right 300ms cubic-bezier(.2, .8, .2, 1); }
