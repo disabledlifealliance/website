@@ -13,7 +13,7 @@ if (openButton && dialog?.showModal) {
     for (const element of [copy, ...copy.querySelectorAll("*")]) {
       for (const attribute of element.attributes) {
         if (attribute.name === "id") attribute.value += "-full";
-        else if (attribute.name === "aria-labelledby") attribute.value = attribute.value.split(" ").map((id) => `${id}-full`).join(" ");
+        else if (attribute.name === "aria-labelledby" || attribute.name === "aria-describedby") attribute.value = attribute.value.split(" ").map((id) => `${id}-full`).join(" ");
         else for (const id of ids) attribute.value = attribute.value.replace(`url(#${id})`, `url(#${id}-full)`);
       }
     }
