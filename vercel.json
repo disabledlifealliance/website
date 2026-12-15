@@ -79,6 +79,26 @@
       "permanent": true
     },
     {
+      "source": "/the-network/",
+      "destination": "/alliance/",
+      "permanent": false
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/revise-innovation-gateway-listing/",
+      "destination": "/contact/",
+      "permanent": false
+    },
+    {
+      "source": "/project/kids-have-no-filter/",
+      "destination": "/foundation/",
+      "permanent": false
+    },
+    {
+      "source": "/project/the-thanda-choir-film/",
+      "destination": "/foundation/",
+      "permanent": false
+    },
+    {
       "source": "/disabled-life-innovation-gateway/apply-for-innovation-gateway/",
       "destination": "https://gateway.disabledlifealliance.com/apply/",
       "permanent": true
