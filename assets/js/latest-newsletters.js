@@ -1,5 +1,6 @@
 // Shows the three most recent posts from the WordPress "Newsletters" category on the home page.
 // The address and category number are set in index.html, on the element with data-newsletter-feed.
+// data-newsletter-also lists newsletters (by post number) that WordPress files under another category.
 // vercel.json must allow that address under connect-src and img-src.
 // If WordPress can't be reached, the sentence already on the page stays in place.
 const feed = document.querySelector("[data-newsletter-feed]");
@@ -15,7 +16,15 @@ function element(name, className) {
   return node;
 }
 
-function card(post) {
+// Articles moved to this site keep their WordPress path. Open that copy if it's here, otherwise the WordPress one.
+async function articleAddress(post) {
+  const { pathname } = new URL(post.link);
+  if (!/^\/insights\/[\w-]+\/$/.test(pathname)) return post.link;
+  const here = await fetch(pathname, { method: "HEAD" }).catch(() => null);
+  return here?.ok ? pathname : post.link;
+}
+
+async function card(post) {
   const item = element("li", "news-card dla-surface");
 
   const picture = element("div", "news-picture");
@@ -39,7 +48,7 @@ function card(post) {
 
   const heading = element("h3");
   const link = element("a");
-  link.href = post.link;
+  link.href = await articleAddress(post);
   link.textContent = plainText(post.title.rendered);
   heading.append(link);
 
@@ -47,22 +56,31 @@ function card(post) {
   return item;
 }
 
-async function showNewsletters() {
+async function posts(filter) {
   const address = new URL(feed.dataset.newsletterFeed);
   address.search = new URLSearchParams({
-    categories: feed.dataset.newsletterCategory,
+    ...filter,
     per_page: "3",
     orderby: "date",
     order: "desc",
     _embed: "wp:featuredmedia",
-    _fields: "date,link,title,_links,_embedded"
+    _fields: "id,date,link,title,_links,_embedded"
   });
   const response = await fetch(address, { credentials: "omit", signal: AbortSignal.timeout(10000) });
   if (!response.ok) throw new Error(`WordPress answered ${response.status}`);
-  const posts = (await response.json()).filter((post) => post.link?.startsWith("https://"));
-  if (!posts.length) return;
+  return (await response.json()).filter((post) => post.link?.startsWith("https://"));
+}
+
+async function showNewsletters() {
+  const { newsletterCategory, newsletterAlso } = feed.dataset;
+  const found = await Promise.all([
+    posts({ categories: newsletterCategory }),
+    newsletterAlso ? posts({ include: newsletterAlso, categories_exclude: newsletterCategory }) : []
+  ]);
+  const latest = found.flat().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  if (!latest.length) return;
   const list = element("ul", "news-grid");
-  list.append(...posts.map(card));
+  list.append(...await Promise.all(latest.map(card)));
   feed.replaceChildren(list);
 }
 

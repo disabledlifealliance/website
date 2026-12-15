@@ -52,20 +52,30 @@
       3. Add a link to the article at the top of /blog/index.html.
       4. Open a pull request. The preview link is the draft. Merging it publishes the article.
     -->
-    <main id="main" tabindex="-1">
-      <article class="container reading">
-        <p class="eyebrow">Category <!-- EDIT --></p>
-        <h1>Article title goes here <!-- EDIT --></h1>
-        <p class="article-meta">By Author Name <!-- EDIT --> &middot; <time datetime="2026-12-01">December 1, 2026</time> <!-- EDIT both dates --></p>
-        <div class="article-body">
-          <p>Opening paragraph. Keep sentences short and plain. <!-- EDIT --></p>
-          <h2>A section heading</h2>
-          <p>Use headings in order (h2, then h3), never just to make text bigger.</p>
-          <figure>
-            <img src="/assets/img/placeholder.svg" alt="Describe what the image shows and why it matters" width="1200" height="675">
-            <figcaption>Optional caption.</figcaption>
-          </figure>
-          <p>Link text should say where it goes, for example <a href="/contact/">contact our team</a>, not "click here".</p>
+    <main id="main" tabindex="-1" class="marketing-home">
+      <article>
+        <header class="page-hero article-hero dla-inverse">
+          <svg class="hero-arc" viewBox="0 0 520 520" aria-hidden="true"><path d="M60 520 A460 460 0 0 1 520 60" fill="none" stroke="currentColor" stroke-width="90"/><path d="M230 520 A290 290 0 0 1 520 230" fill="none" stroke="currentColor" stroke-width="40" opacity="0.6"/></svg>
+          <div class="container">
+            <p class="eyebrow">Category <!-- EDIT --></p>
+            <h1>Article title goes here <!-- EDIT --></h1>
+            <p class="article-meta">By Author Name <!-- EDIT --> &middot; <time datetime="2026-12-01">December 1, 2026</time> <!-- EDIT both dates --></p>
+          </div>
+        </header>
+        <div class="section">
+          <div class="container">
+            <div class="reading article-body">
+              <p>Opening paragraph. Keep sentences short and plain. <!-- EDIT --></p>
+              <h2>A section heading</h2>
+              <p>Use headings in order (h2, then h3), never just to make text bigger.</p>
+              <figure>
+                <img src="/assets/img/placeholder.svg" alt="Describe what the image shows and why it matters" width="1200" height="675">
+                <figcaption>Optional caption.</figcaption>
+              </figure>
+              <p>Link text should say where it goes, for example <a href="/contact/">contact our team</a>, not "click here".</p>
+            </div>
+            <p class="article-back"><a class="button button-secondary" href="/blog/">Back to all news</a></p>
+          </div>
         </div>
       </article>
     </main>

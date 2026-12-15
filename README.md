@@ -30,7 +30,8 @@ For a follow-up to an open draft, continue on that draft’s branch. For a separ
 | Path | What it holds |
 |---|---|
 | `index.html`, `*/index.html` | Pages. Each folder is one web address, for example `contact/index.html` is `/contact/`. |
-| `blog/` | Articles. `blog/_template/` is the template to copy for each new article. |
+| `blog/` | The News page and new articles. `blog/_template/` is the template to copy for each new article. |
+| `insights/` | The 19 articles moved from WordPress. They keep their WordPress addresses, so they need no redirects. New articles go in `blog/`. |
 | `assets/css/tokens.css` | Colors, fonts and spacing shared with the Innovation Gateway. Change these values only here. |
 | `assets/css/base.css` | Shared page styles. |
 | `assets/css/gateway-drawer.css`, `assets/js/gateway-drawer.js` | The "Explore the Gateway" drawer. Maintained by the Gateway team; please don't edit. |
