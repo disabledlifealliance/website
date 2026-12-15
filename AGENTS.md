@@ -26,7 +26,8 @@ The disAbled Life Alliance marketing website. Plain, hand-written HTML and CSS w
 2. **No inline code.** No `<script>` without `src`, no `<style>` blocks, no `style="..."` attributes, no `onclick=` handlers. The security policy blocks them. Use files in `assets/`.
 3. **No third-party scripts, fonts, embeds or trackers** without written approval from disAbled Life. Adding one also means updating the security policy in `vercel.json`.
 4. **No secrets.** Never add passwords, API keys, private tokens or personal contact details of members to any file. HubSpot form IDs are public and fine.
-5. **No page builders, frameworks, paid themes or plugins.** Keep it plain HTML and CSS.
+5. **No WordPress.** Nothing may load from, link to or rely on the old WordPress sites or their server. They will be shut down. `npm test` checks this.
+6. **No page builders, frameworks, paid themes or plugins.** Keep it plain HTML and CSS.
 
 ## Files that need extra review (see .github/CODEOWNERS)
 
@@ -34,7 +35,7 @@ The disAbled Life Alliance marketing website. Plain, hand-written HTML and CSS w
 
 ## Common tasks
 
-- **New article:** copy `blog/_template/` to `blog/<slug>/` (lowercase words joined by hyphens). Fill in every part marked EDIT, including the title, description, canonical address, category, author and date. Then add a link at the top of the list in `blog/index.html`.
+- **New article:** copy `blog/_template/` to `blog/<slug>/` (lowercase words joined by hyphens). Fill in every part marked EDIT, including the title, description, canonical address, category, author and date. Then add it to the list in `blog/index.html`, which feeds both the News page and the home page. Follow `docs/articles.md` for every article or newsletter.
 - **New page:** copy an existing page's folder. Keep the head, skip link, header, footer and the Gateway drawer script exactly as they are, and add the page to the navigation if it belongs there.
 - **Text change:** edit only the text asked for. Don't restyle or restructure nearby content.
 - **Moved or removed page:** add a 301 redirect to `"redirects"` in `vercel.json`, for example `{ "source": "/old-path/", "destination": "/new-path/", "permanent": true }`.
