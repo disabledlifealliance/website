@@ -1,0 +1,15 @@
+AGENTS.md
+CLAUDE.md
+CONTRIBUTING.md
+README.md
+SECURITY.md
+scripts/
+docs/
+blog/_template/
+assets/img/placeholder.svg
+package.json
+package-lock.json
+node_modules/
+.github/
+.htmlvalidate.json
+.htmlvalidateignore
