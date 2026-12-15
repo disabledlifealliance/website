@@ -34,16 +34,16 @@
     var box = form.querySelector(".form-status");
     var submit = form.querySelector('[type="submit"]');
     var reviewOnly = form.hasAttribute("data-review-only");
+    var submitting = false;
     if (!portal || !formId) return;
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (!form.reportValidity()) return; // browser shows which field needs fixing
+      if (submitting || !form.reportValidity()) return; // browser shows which field needs fixing
 
       if (reviewOnly) {
         form.reset();
         setStatus(box, "success", "Test complete. No message was sent.");
-        if (box) { box.setAttribute("tabindex", "-1"); box.focus(); }
         return;
       }
 
@@ -70,7 +70,8 @@
         body.legalConsentOptions = { consent: { consentToProcess: consent, text: (form.getAttribute("data-consent-text") || "I agree to allow disAbled Life Alliance to store and process my personal data.") } };
       }
 
-      if (submit) submit.disabled = true;
+      submitting = true;
+      if (submit) submit.setAttribute("aria-disabled", "true");
       setStatus(box, "pending", "Sending…");
 
       fetch(ENDPOINT + encodeURIComponent(portal) + "/" + encodeURIComponent(formId), {
@@ -84,8 +85,8 @@
       }).catch(function () {
         setStatus(box, "error", "Sorry, that didn't go through. Please check your connection and try again in a few minutes.");
       }).then(function () {
-        if (submit) submit.disabled = false;
-        if (box) { box.setAttribute("tabindex", "-1"); box.focus(); }
+        submitting = false;
+        if (submit) submit.removeAttribute("aria-disabled");
       });
     });
     if (reviewOnly && submit) submit.disabled = false;
