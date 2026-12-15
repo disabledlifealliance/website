@@ -7,7 +7,7 @@
    - 48em to 77.49em wide, or shorter than 31.25em: the same orange tab as a bar fixed to the bottom.
    - Under 48em (768px): the bottom bar is a plain link to the Gateway; there is no panel.
    The panel is a modal <dialog>, 90% of the window wide, sliding in from the right, holding the Gateway in an iframe.
-   The panel header always uses the light theme, even in dark mode (launch audit item 3). */
+   The panel sets its own light and dark colours (Ben C's palette) so it reads correctly in both (launch audit item 3). */
 
 :root {
   /* Ben C's tab colours. Orange #EE7A55 with dark ink #241008 (6.55:1); hover #F4916F (7.92:1). */
@@ -80,14 +80,30 @@
   position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0;
   width: 90vw; max-width: 90vw; height: 100dvh; max-height: 100dvh;
   overflow: hidden; border-radius: 18px 0 0 18px;
-  background: #FFFFFF; color: var(--color-ink);
+  /* Panel colours, from Ben C's light and dark themes. Set here, not inherited from the page,
+     so the header always reads correctly (launch audit item 3). Dark values below. */
+  --gwp-bg: #FFFFFF; --gwp-surface: #F2F6F7; --gwp-line: #C4D3D8; --gwp-line-strong: #748990;
+  --gwp-ink: #1B2020; --gwp-ink-2: #3E4446; --gwp-accent: #146585; --gwp-accent-strong: #10516A; --gwp-on-accent: #FFFFFF;
+  color-scheme: light;
+  background: var(--gwp-bg); color: var(--gwp-ink);
   box-shadow: -12px 0 40px rgb(0 0 0 / 0.25);
   font-family: var(--font-body);
-  /* Light theme in dark mode too, including the site roles base.css uses for headings, links and rings. */
-  color-scheme: light;
-  --ui-heading: var(--color-ink); --ui-body: var(--color-ink); --ui-secondary: var(--color-slate);
-  --ui-action: var(--color-primary); --ui-link-hover: var(--color-primary-dark); --ui-active: var(--color-deep);
-  --ui-ring: var(--color-primary);
+  --ui-heading: var(--gwp-ink); --ui-body: var(--gwp-ink); --ui-secondary: var(--gwp-ink-2);
+  --ui-action: var(--gwp-accent); --ui-link-hover: var(--gwp-accent-strong); --ui-active: var(--gwp-accent-strong);
+  --ui-ring: var(--gwp-accent);
+}
+/* Dark mode follows the site setting (device, or data-theme on <html>), like the Gateway inside the frame. */
+:root[data-theme="dark"] .gw-drawer {
+  --gwp-bg: #0D1214; --gwp-surface: #141B1E; --gwp-line: #33434A; --gwp-line-strong: #5A6D73;
+  --gwp-ink: #E6ECEE; --gwp-ink-2: #B6C2C6; --gwp-accent: #6CC6E1; --gwp-accent-strong: #9AD8EC; --gwp-on-accent: #0D1214;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gw-drawer {
+    --gwp-bg: #0D1214; --gwp-surface: #141B1E; --gwp-line: #33434A; --gwp-line-strong: #5A6D73;
+    --gwp-ink: #E6ECEE; --gwp-ink-2: #B6C2C6; --gwp-accent: #6CC6E1; --gwp-accent-strong: #9AD8EC; --gwp-on-accent: #0D1214;
+    color-scheme: dark;
+  }
 }
 .gw-drawer[open] { display: flex; flex-direction: column; }
 .gw-drawer::backdrop { background: rgb(8 24 30 / 0.5); }
@@ -96,34 +112,34 @@
   position: relative; flex: none;
   display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
   padding: 1.125rem clamp(1rem, 3vw, 2.5rem) 0.875rem;
-  background: #F2F6F7; border-bottom: 1px solid #C4D3D8;
+  background: var(--gwp-surface); border-bottom: 1px solid var(--gwp-line);
 }
 /* Ben C's top stripe: yellow, then Gateway deep blue. */
 .gw-head::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #FFD400 0 72px, #0F3A49 72px); }
 .gw-title {
   margin: 0; font: 700 var(--fs-xs, 0.875rem)/1.2 var(--font-body);
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-primary);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gwp-accent);
 }
 .gw-actions { display: flex; align-items: center; gap: 0.625rem; }
 .gw-expand {
   display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--target-min);
   padding: 0.6875rem 1.125rem; border-radius: 999px; border: 1px solid transparent;
-  background: var(--color-primary); color: #FFFFFF;
+  background: var(--gwp-accent); color: var(--gwp-on-accent);
   font: 700 var(--text-sm)/1.2 var(--font-body); text-decoration: none;
 }
-.gw-expand:hover, .gw-expand:active { background: var(--color-primary-dark); color: #FFFFFF; text-decoration: underline; }
+.gw-expand:hover, .gw-expand:active { background: var(--gwp-accent-strong); color: var(--gwp-on-accent); text-decoration: underline; }
 .gw-expand-ico { width: 14px; height: 14px; flex: none; }
 .gw-close {
   display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0;
-  border: 1px solid #748990; border-radius: 50%; background: #FFFFFF; color: var(--color-ink); cursor: pointer;
+  border: 1px solid var(--gwp-line-strong); border-radius: 50%; background: var(--gwp-bg); color: var(--gwp-ink); cursor: pointer;
 }
-.gw-close:hover { border-color: var(--color-primary); color: var(--color-primary-dark); }
+.gw-close:hover { border-color: var(--gwp-accent); color: var(--gwp-accent-strong); }
 .gw-close-ico { width: 18px; height: 18px; }
-.gw-drawer :is(a, button):focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+.gw-drawer :is(a, button):focus-visible { outline: 3px solid var(--gwp-accent); outline-offset: 3px; }
 
-.gw-body { position: relative; flex: 1; min-height: 0; background: #FFFFFF; }
-.gw-loading { margin: 0; padding: var(--space-6) clamp(1rem, 3vw, 2.5rem); color: var(--color-slate); }
-.gw-loading a { color: var(--color-primary); }
+.gw-body { position: relative; flex: 1; min-height: 0; background: var(--gwp-bg); }
+.gw-loading { margin: 0; padding: var(--space-6) clamp(1rem, 3vw, 2.5rem); color: var(--gwp-ink-2); }
+.gw-loading a { color: var(--gwp-accent); }
 .gw-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
 
 @media (prefers-reduced-motion: no-preference) {
