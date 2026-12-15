@@ -4,6 +4,56 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/About/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/Alliance/",
+      "destination": "/alliance/",
+      "permanent": true
+    },
+    {
+      "source": "/Blog/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/Capital-providers/",
+      "destination": "/capital-providers/",
+      "permanent": true
+    },
+    {
+      "source": "/Capital-Providers/",
+      "destination": "/capital-providers/",
+      "permanent": true
+    },
+    {
+      "source": "/Contact/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/Foundation/",
+      "destination": "/foundation/",
+      "permanent": true
+    },
+    {
+      "source": "/Gateway/",
+      "destination": "/gateway/",
+      "permanent": true
+    },
+    {
+      "source": "/Innovators/",
+      "destination": "/innovators/",
+      "permanent": true
+    },
+    {
+      "source": "/Partners/",
+      "destination": "/partners/",
+      "permanent": true
+    },
+    {
       "source": "/blog/_template/",
       "destination": "/blog/",
       "permanent": false
@@ -77,6 +127,26 @@
       "source": "/todd-wade/",
       "destination": "/about/",
       "permanent": true
+    },
+    {
+      "source": "/the-network/",
+      "destination": "/alliance/",
+      "permanent": false
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/revise-innovation-gateway-listing/",
+      "destination": "/contact/",
+      "permanent": false
+    },
+    {
+      "source": "/project/kids-have-no-filter/",
+      "destination": "/foundation/",
+      "permanent": false
+    },
+    {
+      "source": "/project/the-thanda-choir-film/",
+      "destination": "/foundation/",
+      "permanent": false
     },
     {
       "source": "/disabled-life-innovation-gateway/apply-for-innovation-gateway/",
@@ -520,7 +590,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
         },
         {
           "key": "Cross-Origin-Opener-Policy",
