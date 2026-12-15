@@ -13,7 +13,7 @@
   To hide the drawer on a page, add data-gateway-drawer="off" to that page's <html> tag.
 
   How it behaves:
-  - 768px wide and up: the tab (side tab on wide screens, bottom bar otherwise; see the CSS) is a button
+  - 768px wide and up: the tab (side tab on the right; a bottom bar on screens under 500px tall) is a button
     that opens a modal <dialog> about 90% of the window wide. The dialog holds one <iframe> showing the
     Gateway, created on first open (not at page load). "Expand" opens the full Gateway page in this tab.
   - Under 768px: no panel. The bar is a plain link to the Gateway.
@@ -21,6 +21,7 @@
     when event.data.source is "dla-gateway":
       { type: "ready", path: "/listings/x/?q=1" }  points Expand at that page
       { type: "close" }                          closes the panel (Escape pressed inside the frame)
+  - While the panel is open, the same orange tab sits on the panel's left edge and closes it.
   - Native <dialog>: focus moves into the panel, Escape closes it, the page behind is inert,
     and focus returns to the tab on close. The CSS respects reduced motion.
 */
@@ -92,11 +93,18 @@
     var expand = el("a", { "class": "gw-expand", href: home }, "Expand");
     expand.appendChild(icon("gw-expand-ico", "0 0 16 16", [["path", { d: "M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" }]]));
     actions.appendChild(expand);
-    var close = el("button", { type: "button", "class": "gw-close", "aria-label": "Close Gateway" });
+    var close = el("button", { type: "button", "class": "gw-close", "aria-label": "Close panel" });
     close.appendChild(icon("gw-close-ico", "0 0 16 16", [["path", { d: "M3.5 3.5l9 9M12.5 3.5l-9 9" }]]));
     actions.appendChild(close);
     head.appendChild(actions);
     dialog.appendChild(head);
+
+    // The orange tab travels with the open panel, on its left edge, and closes it (Ben C's "travels with the
+    // drawer" option). It is a button inside the dialog, because the page behind a modal dialog is inert.
+    // In the focus order it comes after Expand and the round Close button and before the Gateway itself, so
+    // the first focus on open is still Expand. Its name starts with an action and contains the visible label.
+    var travel = tabInner(el("button", { type: "button", "class": "gw-tab gw-tab-travel", "aria-label": "Close Gateway" }));
+    dialog.appendChild(travel);
 
     var body = el("div", { "class": "gw-body" });
     var fallback = el("p", { "class": "gw-loading" }, "Loading the Innovation Gateway. If it doesn't appear, ");
@@ -132,6 +140,7 @@
     }
     tab.addEventListener("click", open);
     close.addEventListener("click", shut);
+    travel.addEventListener("click", shut);
     // Same breakpoint as the CSS: under 48em (768px) the panel is hidden and the phone link is shown.
     var phone = window.matchMedia("(max-width: 47.99em)");
     dialog.addEventListener("close", function () {

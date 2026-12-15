@@ -50,7 +50,7 @@ for (const vp of [{ name: "desktop", width: 1280, height: 800 }, { name: "phone"
     for (const state of ["closed", "open"]) {
       if (state === "open") {
         // Under 768px the tab is a plain link to the Gateway and there is no panel to open.
-        const tab = page.locator("button.gw-tab");
+        const tab = page.locator("button.gw-tab-button");
         if (!(await tab.count()) || !(await tab.isVisible())) continue;
         await tab.click();
         await page.waitForSelector(".gw-drawer[open]");
