@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-gateway-drawer="off">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,51 +8,114 @@
     <link rel="canonical" href="https://disabledlifealliance.com/blog/_template/">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
-    <link rel="stylesheet" href="/assets/css/gateway-drawer.css">
+    <link rel="stylesheet" href="/assets/css/marketing.css">
   </head>
-  <body>
+  <body class="dla-page">
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="container">
-        <a href="/">disAbled Life</a>
-        <nav class="site-nav" aria-label="Main">
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/blog/">Resources</a></li>
-            <li><a href="/contact/">Contact</a></li>
+        <a href="/" class="site-brand"><img src="/assets/img/disAbled-life-logo.png" alt="disAbled Life Alliance home" width="792" height="112"></a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li>
+              <details class="nav-group" name="main-navigation">
+                <summary>Who We Help</summary>
+                <ul class="nav-group-list">
+                  <li><a href="/innovators/"><b>Innovators</b> <span>Access capital, resources and partners</span></a></li>
+                  <li><a href="/capital-providers/"><b>Funders &amp; Investors</b> <span>Discover and fund promising innovations</span></a></li>
+                  <li><a href="/partners/"><b>Partners</b> <span>Collaborate and expand your impact</span></a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="nav-group" name="main-navigation">
+                <summary>Our Model</summary>
+                <ul class="nav-group-list">
+                  <li><a href="/alliance/"><b>The Alliance</b> <span>Advisory</span></a></li>
+                  <li><a href="/gateway/"><b>The Gateway</b> <span>Marketplace</span></a></li>
+                  <li><a href="/foundation/"><b>The Foundation</b> <span>Philanthropy</span></a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a href="/blog/" aria-current="page">News</a></li>
+            <li><a href="/about/">About</a></li>
+            <li class="nav-gateway"><a href="/gateway/">Explore the Gateway</a></li>
           </ul>
         </nav>
       </div>
     </header>
     <!--
-      ARTICLE TEMPLATE. To write a new article:
+      ARTICLE TEMPLATE. To write a new article (full steps in docs/articles.md):
       1. Copy this folder to /blog/your-article-slug/ (lowercase words joined by hyphens).
       2. Change the <title>, description and canonical address above, and everything marked EDIT below.
-      3. Add a link to the article at the top of /blog/index.html.
+      3. Add the article to the list in /blog/index.html. Home and News both use that list.
       4. Open a pull request. The preview link is the draft. Merging it publishes the article.
     -->
-    <main id="main">
-      <article class="container reading">
-        <p class="eyebrow">Category <!-- EDIT --></p>
-        <h1>Article title goes here <!-- EDIT --></h1>
-        <p class="article-meta">By Author Name <!-- EDIT --> &middot; <time datetime="2026-12-01">December 1, 2026</time> <!-- EDIT both dates --></p>
-        <div class="article-body">
-          <p>Opening paragraph. Keep sentences short and plain. <!-- EDIT --></p>
-          <h2>A section heading</h2>
-          <p>Use headings in order (h2, then h3), never just to make text bigger.</p>
-          <figure>
-            <img src="/assets/img/placeholder.svg" alt="Describe what the image shows and why it matters" width="1200" height="675">
-            <figcaption>Optional caption.</figcaption>
-          </figure>
-          <p>Link text should say where it goes, for example <a href="/contact/">contact our team</a>, not "click here".</p>
+    <main id="main" tabindex="-1" class="marketing-home">
+      <article>
+        <header class="page-hero article-hero dla-inverse">
+          <svg class="hero-arc" viewBox="0 0 520 520" aria-hidden="true"><path d="M60 520 A460 460 0 0 1 520 60" fill="none" stroke="currentColor" stroke-width="90"/><path d="M230 520 A290 290 0 0 1 520 230" fill="none" stroke="currentColor" stroke-width="40" opacity="0.6"/></svg>
+          <div class="container">
+            <p class="eyebrow">Category <!-- EDIT --></p>
+            <h1>Article title goes here <!-- EDIT --></h1>
+            <p class="article-meta">By Author Name <!-- EDIT --> &middot; <time datetime="2026-12-01">December 1, 2026</time> <!-- EDIT both dates --></p>
+          </div>
+        </header>
+        <div class="section">
+          <div class="container">
+            <div class="reading article-body">
+              <p>Opening paragraph. Keep sentences short and plain. <!-- EDIT --></p>
+              <h2>A section heading</h2>
+              <p>Use headings in order (h2, then h3), never just to make text bigger.</p>
+              <figure>
+                <img src="/assets/img/placeholder.svg" alt="Describe what the image shows and why it matters" width="1200" height="675">
+                <figcaption>Optional caption.</figcaption>
+              </figure>
+              <p>Link text should say where it goes, for example <a href="/contact/">contact our team</a>, not "click here".</p>
+            </div>
+            <p class="article-back"><a class="button button-secondary" href="/blog/">Back to all news</a></p>
+          </div>
         </div>
       </article>
     </main>
-    <footer class="site-footer on-dark">
+    <footer class="site-footer dla-section">
       <div class="container">
-        <p>&copy; disAbled Life Alliance</p>
+        <div class="footer-grid">
+          <img class="footer-brand" src="/assets/img/disAbled-life-logo.png" alt="disAbled Life Alliance" width="792" height="112">
+          <div>
+            <h2>Our model</h2>
+            <ul>
+              <li><a href="/alliance/">The Alliance</a></li>
+              <li><a href="/gateway/">The Gateway</a></li>
+              <li><a href="/foundation/">The Foundation</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Who we serve</h2>
+            <ul>
+              <li><a href="/innovators/">Innovators</a></li>
+              <li><a href="/capital-providers/">Funders &amp; Investors</a></li>
+              <li><a href="/partners/">Partners</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Get started</h2>
+            <ul>
+              <li><a href="/innovators/">Gateway participation</a></li>
+              <li><a href="/foundation/">Foundation programs</a></li>
+              <li><a href="/about/">About</a></li>
+              <li><a href="/blog/">News</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>disAbled Life brings together disAbled Life Alliance, a public benefit corporation that provides advisory services and operates the Gateway, and the disAbled Life Foundation, a fiscally sponsored charitable program.</p>
+          <p>disAbled Life does not hold investor funds. Investments are made, documented, and administered by the parties authorized to do so.</p>
+        </div>
       </div>
     </footer>
-    <script src="/assets/js/gateway-drawer.js" defer></script>
+    <script src="/assets/js/site-nav.js" defer></script>
   </body>
 </html>

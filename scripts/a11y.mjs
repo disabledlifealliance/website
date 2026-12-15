@@ -3,11 +3,13 @@
 // This catches many, not all, problems. A manual keyboard and screen reader check is still needed.
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
+import { once } from "node:events";
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, extname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain", ".json": "application/json" };
 const server = createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -16,7 +18,9 @@ const server = createServer((req, res) => {
   if (!existsSync(f)) { res.writeHead(404); return res.end("not found"); }
   res.writeHead(200, { "Content-Type": TYPES[extname(f)] || "application/octet-stream" });
   res.end(readFileSync(f));
-}).listen(0);
+});
+server.listen(0, "127.0.0.1");
+await once(server, "listening");
 const base = `http://127.0.0.1:${server.address().port}`;
 
 const pages = [];

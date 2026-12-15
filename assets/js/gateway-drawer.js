@@ -23,14 +23,15 @@
   var base = ((script && script.getAttribute("data-gateway-url")) || "https://gateway.disabledlifealliance.com").replace(/\/+$/, "");
   var applyUrl = (script && script.getAttribute("data-apply-url")) || base + "/apply";
 
-  // Gateway routes. Confirm these against the deployed Gateway before launch.
+  // Gateway routes (checked against the deployed Gateway). Search and the category
+  // filters are query parameters on the Gateway home page: ?q=<terms> and ?type=<category>.
   var ROUTES = {
-    search: "/search",
+    search: "/",
     verticals: [
-      ["Companies", "/companies"],
-      ["Nonprofits", "/nonprofits"],
-      ["Funds", "/funds"],
-      ["Research", "/research"]
+      ["Companies", "/?type=Companies#browse"],
+      ["Nonprofits", "/?type=Nonprofits#browse"],
+      ["Funds", "/?type=Funds#browse"],
+      ["Research", "/?type=Research#browse"]
     ]
   };
 

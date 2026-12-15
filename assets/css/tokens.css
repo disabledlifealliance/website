@@ -1,9 +1,240 @@
 /*
-  disAbled Life design tokens: shared by the marketing website and the Innovation Gateway.
+  disAbled Life design tokens.
   Change values here only. Every other stylesheet uses these variables, never raw hex codes.
-  Contrast ratios (WCAG 2.2 AA needs 4.5:1 for body text, 3:1 for large text and UI):
-    dark-blue on white 12.3:1 | eyebrow-blue on white 5.6:1 | brown on white 7.3:1
-    eyebrow-blue on mid-blue or light-blue is only 3.3–3.5:1, so never use it for text there.
+
+  Part 1 is the disAbled Life color system (disAbled-Life-Colors.css, 14 December 2026), copied exactly.
+  It sets light and dark mode. Dark mode follows the visitor's device; data-theme="light" or "dark"
+  on <html> overrides it. The rules for which colors go together are in the two color specifications.
+*/
+
+/* ---------- 1. Color system ---------- */
+:root {
+  --color-deep: #0F343E;
+  --color-primary: #146585;
+  --color-sky: #74CDE8;
+  --color-yellow: #FBD704;
+  --color-ink: #1B2020;
+  --color-slate: #3E4446;
+  --color-paper: #E8EFF0;
+  --color-glacier: #F7F9FA;
+  --color-white: #FFFFFF;
+  --color-sky-50: #BAE6F4;
+  --color-sky-80: #90D7ED;
+  --color-deep-50: #879A9F;
+  --color-slate-50: #9FA2A3;
+  --color-slate-20: #D8DADB;
+  --color-deep-20: #CFD6D8;
+  --color-primary-50: #8AB2C2;
+  --color-primary-dark: #10516A;
+  --color-ink-shade: #101313;
+  --color-raised-ink: #262B2B;
+  --color-primary-20: #D0E0E7;
+  --color-primary-10: #E8F0F3;
+  --color-slate-10: #ECECED;
+}
+
+/* These roles are fixed across themes. */
+:root {
+  --background-inverse: var(--color-deep);
+  --text-inverse: var(--color-white);
+  --text-inverse-secondary: var(--color-sky-50);
+  --action-inverse: var(--color-sky);
+  --action-inverse-hover: var(--color-sky-80);
+  --action-inverse-active: var(--color-primary-50);
+  --text-on-inverse-action: var(--color-deep);
+  --text-on-highlight: var(--color-deep);
+  --focus-light: var(--color-primary);
+  --focus-dark: var(--color-sky);
+  --graphic-on-dark: var(--color-primary);
+  --diagram-1: var(--color-deep);
+  --diagram-2: var(--color-primary);
+  --diagram-3: var(--color-yellow);
+  --diagram-edge: var(--color-white);
+}
+
+/* Default theme and fallback. */
+:root, .dla-light {
+  color-scheme: light;
+  --background-page: var(--color-glacier);
+  --background-section: var(--color-paper);
+  --background-surface: var(--color-white);
+  --text-heading: var(--color-ink);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-slate);
+  --text-muted: var(--color-slate);
+  --action-primary: var(--color-primary);
+  --action-primary-hover: var(--color-primary-dark);
+  --action-primary-active: var(--color-deep);
+  --text-on-action: var(--color-white);
+  --link-hover: var(--color-primary-dark);
+  --border-decorative: var(--color-slate-20);
+  --border-control: var(--color-slate);
+  --focus-ring: var(--focus-light);
+  --background-disabled: var(--color-paper);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background-page: var(--color-ink-shade);
+  --background-section: var(--color-ink);
+  --background-surface: var(--color-raised-ink);
+  --text-heading: var(--color-glacier);
+  --text-primary: var(--color-paper);
+  --text-secondary: var(--color-deep-20);
+  --text-muted: var(--color-slate-50);
+  --action-primary: var(--color-sky);
+  --action-primary-hover: var(--color-sky-80);
+  --action-primary-active: var(--color-primary-50);
+  --text-on-action: var(--color-deep);
+  --link-hover: var(--color-sky-50);
+  --border-decorative: var(--color-slate);
+  --border-control: var(--color-deep-50);
+  --focus-ring: var(--focus-dark);
+  --background-disabled: var(--color-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --background-page: var(--color-ink-shade);
+    --background-section: var(--color-ink);
+    --background-surface: var(--color-raised-ink);
+    --text-heading: var(--color-glacier);
+    --text-primary: var(--color-paper);
+    --text-secondary: var(--color-deep-20);
+    --text-muted: var(--color-slate-50);
+    --action-primary: var(--color-sky);
+    --action-primary-hover: var(--color-sky-80);
+    --action-primary-active: var(--color-primary-50);
+    --text-on-action: var(--color-deep);
+    --link-hover: var(--color-sky-50);
+    --border-decorative: var(--color-slate);
+    --border-control: var(--color-deep-50);
+    --focus-ring: var(--focus-dark);
+    --background-disabled: var(--color-ink);
+  }
+}
+
+/* Local roles reset when a neutral card or section sits inside a Deep panel.
+   Use one surface class per container. */
+:root, .dla-light, .dla-page, .dla-section, .dla-surface {
+  --ui-heading: var(--text-heading);
+  --ui-body: var(--text-primary);
+  --ui-secondary: var(--text-secondary);
+  --ui-muted: var(--text-muted);
+  --ui-action: var(--action-primary);
+  --ui-hover: var(--action-primary-hover);
+  --ui-active: var(--action-primary-active);
+  --ui-on-action: var(--text-on-action);
+  --ui-link-hover: var(--link-hover);
+  --ui-edge: var(--border-control);
+  --ui-ring: var(--focus-ring);
+  --ui-field: var(--background-surface);
+  --ui-disabled: var(--background-disabled);
+  --ui-rule: var(--border-decorative);
+}
+
+.dla-inverse {
+  --ui-heading: var(--text-inverse);
+  --ui-body: var(--text-inverse);
+  --ui-secondary: var(--text-inverse-secondary);
+  --ui-muted: var(--text-inverse-secondary);
+  --ui-action: var(--action-inverse);
+  --ui-hover: var(--action-inverse-hover);
+  --ui-active: var(--action-inverse-active);
+  --ui-on-action: var(--text-on-inverse-action);
+  --ui-link-hover: var(--color-sky-50);
+  --ui-edge: var(--color-deep-50);
+  --ui-ring: var(--focus-dark);
+  --ui-field: var(--color-raised-ink);
+  --ui-disabled: var(--color-ink);
+  --ui-rule: var(--color-slate);
+  background-color: var(--background-inverse);
+}
+
+.dla-light { background-color: var(--color-white); }
+.dla-page { background-color: var(--background-page); }
+.dla-section { background-color: var(--background-section); }
+.dla-surface { background-color: var(--background-surface); }
+:is(.dla-light, .dla-page, .dla-section, .dla-surface, .dla-inverse) {
+  color: var(--ui-body);
+}
+
+/* ---------- 2. Marketing site additions, built only from the colors above ---------- */
+:root, .dla-light {
+  --logo-plate: transparent;
+  --icon-tint: var(--color-primary-10);
+  --graphic-tint: var(--color-primary-20);
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--color-deep) 6%, transparent);
+  --shadow-raised: 0 1px 2px color-mix(in srgb, var(--color-deep) 6%, transparent), 0 10px 28px color-mix(in srgb, var(--color-deep) 10%, transparent);
+}
+:root[data-theme="dark"] {
+  --logo-plate: var(--color-glacier);
+  --icon-tint: var(--color-deep);
+  --graphic-tint: var(--color-ink);
+  --shadow-card: none;
+  --shadow-raised: 0 10px 28px color-mix(in srgb, var(--color-ink-shade) 60%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --logo-plate: var(--color-glacier);
+    --icon-tint: var(--color-deep);
+    --graphic-tint: var(--color-ink);
+    --shadow-card: none;
+    --shadow-raised: 0 10px 28px color-mix(in srgb, var(--color-ink-shade) 60%, transparent);
+  }
+}
+
+/* ---------- 3. Type, space and shape ---------- */
+:root {
+  /* Type */
+  --font-heading: "Lexend", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --text-sm: 0.9375rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: clamp(2.25rem, 4vw + 1rem, 3.25rem);
+  --leading-body: 1.6;
+  --leading-heading: 1.2;
+
+  /* Marketing site type scale */
+  --fs-xs: 0.875rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.1875rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.625rem, 1.25rem + 1.4vw, 2.125rem);
+  --fs-hero: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
+  --measure: 62ch;
+
+  /* Space, size, shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --content-width: 72rem;
+  --reading-width: 42rem;
+  --radius: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-pill: 62.5rem;
+  --site-width: 68rem;
+  --target-min: 44px; /* minimum touch target for buttons and controls */
+
+  /* Gateway drawer */
+  --drawer-tab-size: 3rem;
+  --drawer-width: min(28rem, 100vw);
+}
+
+/*
+  ---------- 4. Earlier palette: Gateway drawer only ----------
+  gateway-drawer.css still uses these names. Don't use them on marketing pages.
+  They can go once the Gateway team moves the drawer to the color system in part 1.
 */
 :root {
   /* Official palette (questionnaire, Nov 2026) */
@@ -18,7 +249,7 @@
   --dl-bright-yellow: #fedb00;
   --dl-white: #ffffff;
 
-  /* Semantic roles: use these in components */
+  /* The drawer's own roles */
   --color-text: var(--dl-dark-blue);
   --color-text-muted: var(--dl-eyebrow-blue);
   --color-bg: var(--dl-white);
@@ -33,38 +264,8 @@
   --color-error: #a4161a; /* 7.6:1 on white */
   --color-success: #1b5e20; /* 7.9:1 on white */
 
-  /* Focus: 3px ring, 3:1+ against both light and dark surfaces */
-  --focus-ring: 3px solid var(--dl-dark-blue);
   --focus-ring-on-dark: 3px solid var(--dl-bright-yellow);
   --focus-offset: 3px;
-
-  /* Type */
-  --font-heading: "Lexend", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-  --text-sm: 0.9375rem;
-  --text-base: 1.125rem;
-  --text-lg: 1.375rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.25rem;
-  --text-3xl: clamp(2.25rem, 4vw + 1rem, 3.25rem);
-  --leading-body: 1.6;
-  --leading-heading: 1.2;
-
-  /* Space, size, shape */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --content-width: 72rem;
-  --reading-width: 42rem;
-  --radius: 0.5rem;
-  --target-min: 44px; /* minimum touch target for buttons and controls */
-
-  /* Gateway drawer */
-  --drawer-tab-size: 3rem;
-  --drawer-width: min(28rem, 100vw);
 }
+/* In part 1 --focus-ring is a color. The drawer expects a full outline value. */
+.gw-tab, .gw-drawer { --focus-ring: 3px solid var(--dl-dark-blue); }
