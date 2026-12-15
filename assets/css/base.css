@@ -1,4 +1,4 @@
-/* Base styles. Depends on tokens.css (load tokens first). */
+/* Base styles shared by every page. Depends on tokens.css (load tokens first). */
 @font-face { font-family: "Lexend"; src: url("../fonts/lexend-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Lexend"; src: url("../fonts/lexend-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Lexend"; src: url("../fonts/lexend-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -8,67 +8,141 @@
 @font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../fonts/atkinson-hyperlegible-next-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: var(--space-4); -webkit-text-size-adjust: 100%; }
+/* Room for the sticky header, so it never covers a jump target or the focused control. */
+html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--text-base);
+  font-size: var(--fs-base);
   line-height: var(--leading-body);
-  color: var(--color-text);
-  background: var(--color-bg);
+  overflow-wrap: break-word;
 }
-h1, h2, h3, h4 { font-family: var(--font-heading); line-height: var(--leading-heading); margin: var(--space-8) 0 var(--space-4); }
-h1 { font-size: var(--text-3xl); margin-top: 0; }
-h2 { font-size: var(--text-2xl); }
-h3 { font-size: var(--text-xl); }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height: 1.15; text-wrap: balance; color: var(--ui-heading); margin: var(--space-8) 0 var(--space-4); }
+h1 { font-size: var(--fs-hero); letter-spacing: -0.025em; line-height: 1.05; margin-top: 0; }
+h2 { font-size: var(--fs-xl); letter-spacing: -0.015em; }
+h3 { font-size: var(--fs-lg); }
 p, ul, ol { margin: 0 0 var(--space-4); }
 img { max-width: 100%; height: auto; display: block; }
 
-a { color: var(--color-link); text-decoration-thickness: 0.08em; text-underline-offset: 0.15em; }
-a:hover { color: var(--color-link-hover); text-decoration-thickness: 0.15em; }
-:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-.on-dark :focus-visible { outline: var(--focus-ring-on-dark); }
+a { color: var(--ui-action); text-underline-offset: 0.18em; }
+a:hover { color: var(--ui-link-hover); text-decoration-thickness: 0.14em; }
+a:active { color: var(--ui-active); text-decoration-style: double; }
+:focus-visible { outline: 3px solid var(--ui-ring); outline-offset: 3px; }
 
-.skip-link { position: fixed; inset-block-start: var(--space-4); inset-inline-start: var(--space-4); padding: var(--space-3) var(--space-4); background: var(--color-surface-strong); color: var(--color-on-strong); z-index: 1000; border-radius: var(--radius); }
+.skip-link { position: fixed; inset-block-start: var(--space-4); inset-inline-start: var(--space-4); padding: var(--space-3) var(--space-4); font-weight: 700; z-index: 1000; border-radius: var(--radius); }
+.skip-link, .skip-link:hover { background: var(--background-inverse); color: var(--text-inverse); }
 .skip-link:not(:focus) { clip-path: inset(50%); }
-.skip-link:focus { outline: var(--focus-ring-on-dark); }
+.skip-link:focus { outline: 3px solid var(--focus-dark); outline-offset: 0; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-.container { width: min(100% - 2 * var(--space-6), var(--content-width)); margin-inline: auto; }
+.container { width: min(100% - 2 * var(--space-4), var(--site-width)); margin-inline: auto; }
 .reading { max-width: var(--reading-width); }
-.eyebrow { font-family: var(--font-heading); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-2); }
-
-.site-header { background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
-.site-header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-4); }
-.site-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; margin: 0; padding: 0; }
-.site-nav a { display: inline-block; padding-block: var(--space-2); font-weight: 700; color: var(--color-text); text-decoration: none; }
-.site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; }
-.site-footer { background: var(--color-surface-strong); color: var(--color-on-strong); padding-block: var(--space-12); margin-top: var(--space-16); }
-.site-footer a { color: var(--color-on-strong); }
+.eyebrow { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ui-action); margin-bottom: var(--space-2); }
 
 main { display: block; padding-block: var(--space-12); }
 
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-min); padding: var(--space-3) var(--space-6); border: 2px solid var(--color-surface-strong); border-radius: var(--radius); background: var(--color-surface-strong); color: var(--color-on-strong); font: 700 var(--text-base)/1.2 var(--font-body); text-decoration: none; cursor: pointer; }
-.button:hover { background: var(--color-bg); color: var(--color-text); }
-.button[disabled] { opacity: 0.7; cursor: progress; }
+/* ---------- Header and menu ---------- */
+.site-header { position: sticky; inset-block-start: 0; z-index: 30; background: var(--background-page); border-bottom: 1px solid var(--border-decorative); }
+.site-header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding-block: var(--space-3); }
+/* The logo keeps its own colors, so it sits on a light plate in dark mode. */
+.site-brand { display: inline-flex; align-items: center; min-height: var(--target-min); margin-inline-start: -0.375rem; padding: var(--space-1) 0.375rem; border-radius: 0.375rem; background: var(--logo-plate); }
+.site-brand img { width: auto; height: 2.125rem; }
 
+.menu-button { display: none; align-items: center; min-height: var(--target-min); padding: var(--space-2) var(--space-4); border: 2px solid var(--border-control); border-radius: var(--radius-pill); background: var(--background-surface); color: var(--text-primary); font: 700 var(--fs-sm)/1.2 var(--font-body); cursor: pointer; }
+.menu-button:hover { border-color: var(--action-primary); text-decoration: underline; }
+
+.site-nav ul { list-style: none; margin: 0; padding: 0; }
+.site-nav .nav-list { display: flex; align-items: center; gap: 2px; }
+.site-nav a, .nav-group summary { display: flex; align-items: center; min-height: var(--target-min); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); color: var(--text-secondary); font-size: var(--fs-sm); font-weight: 700; text-decoration: none; }
+.site-nav a:hover, .nav-group summary:hover { background: var(--background-section); color: var(--text-primary); }
+.site-nav a[aria-current="page"] { background: var(--icon-tint); color: var(--action-primary); text-decoration: underline; text-decoration-thickness: 2px; }
+.nav-group:has([aria-current="page"]) > summary { background: var(--icon-tint); color: var(--action-primary); }
+.nav-group { position: relative; }
+.nav-group summary { gap: var(--space-2); cursor: pointer; list-style: none; }
+.nav-group summary::-webkit-details-marker { display: none; }
+.nav-group summary::after { content: ""; width: 0.4375rem; height: 0.4375rem; margin-block-end: var(--space-1); border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.nav-group[open] summary::after { margin-block: var(--space-1) 0; transform: rotate(225deg); }
+.site-nav .nav-group-list a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; border-radius: var(--radius); line-height: 1.4; }
+.nav-group-list b { color: var(--text-primary); }
+.nav-group-list a[aria-current="page"] b { color: inherit; }
+.nav-group-list span { font-size: var(--fs-xs); font-weight: 400; color: var(--text-secondary); }
+.site-nav .nav-gateway a { margin-inline-start: var(--space-2); background: var(--action-primary); color: var(--text-on-action); }
+.site-nav .nav-gateway a:hover { background: var(--action-primary-hover); color: var(--text-on-action); text-decoration: underline; }
+.site-nav .nav-gateway a:active { background: var(--action-primary-active); text-decoration: underline double; }
+
+@media (min-width: 61.25rem) {
+  .site-nav .nav-group-list { position: absolute; z-index: 35; inset-block-start: calc(100% + var(--space-2)); inset-inline-start: 0; min-width: 17.5rem; padding: 0.375rem; background: var(--background-surface); border: 1px solid var(--border-decorative); border-radius: var(--radius-card); box-shadow: var(--shadow-raised); }
+  /* Bridges the gap so the menu stays open while the mouse moves down to it. */
+  .site-nav .nav-group-list::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: -0.625rem; height: 0.625rem; }
+}
+@media (max-width: 61.24rem) {
+  .site-nav { flex-basis: 100%; }
+  .site-nav .nav-list { flex-direction: column; align-items: stretch; padding-block-end: var(--space-2); }
+  .site-nav a, .nav-group summary { border-radius: var(--radius); }
+  .site-nav .nav-group-list { margin: 2px 0 var(--space-1) 0.875rem; padding-inline-start: 0.625rem; border-inline-start: 2px solid var(--border-decorative); }
+  .nav-group-list span { display: none; }
+  .site-nav .nav-gateway a { margin: 0.375rem 0 0; justify-content: center; }
+}
+/* Without JavaScript the full menu simply stays visible. */
+@media (max-width: 61.24rem) and (scripting: enabled) {
+  .menu-button { display: inline-flex; }
+  .site-nav { display: none; }
+  .site-header.is-open .site-nav { display: block; }
+  .site-header.is-open { max-height: 100dvh; overflow-y: auto; }
+}
+@media (max-width: 29.99rem) { .site-brand img { height: 1.75rem; } }
+@media (max-width: 22.49rem) { .site-brand img { height: 1.5rem; } }
+/* On very short screens, such as 400% zoom, a sticky header would cover too much of the page. */
+@media (max-height: 30rem) { .site-header { position: static; } html { scroll-padding-top: var(--space-4); } }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--border-decorative); font-size: var(--fs-sm); }
+.site-footer .container { padding-block: var(--space-16) var(--space-12); }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.625rem), 1fr)); gap: var(--space-6); }
+.footer-brand { width: 15.75rem; justify-self: start; align-self: start; margin-inline-start: -0.375rem; padding: var(--space-1) 0.375rem; border-radius: 0.375rem; background: var(--logo-plate); }
+.footer-grid h2 { margin: 0 0 var(--space-1); font-size: var(--fs-sm); letter-spacing: 0; }
+.footer-grid ul { list-style: none; margin: 0; padding: 0; }
+.footer-grid li a { display: inline-flex; align-items: center; min-height: var(--target-min); min-width: var(--target-min); color: var(--text-secondary); text-decoration: none; }
+.footer-grid li a:hover { color: var(--action-primary); text-decoration: underline; }
+.footer-legal { margin-block-start: 1.75rem; padding-block-start: 1.25rem; border-top: 1px solid var(--border-decorative); max-width: 90ch; font-size: var(--fs-xs); color: var(--text-secondary); }
+.footer-legal p { margin: 0; }
+.footer-legal p + p { margin-block-start: 0.375rem; }
+
+/* ---------- Buttons ---------- */
+.button { --btn: var(--ui-action); display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-min); padding: var(--space-2) 1.125rem; border: 2px solid var(--btn); border-radius: var(--radius-pill); background: var(--btn); color: var(--ui-on-action); font: 700 var(--fs-sm)/1.2 var(--font-body); text-align: center; text-decoration: none; text-underline-offset: 0.19em; cursor: pointer; }
+.button-secondary { background: transparent; color: var(--btn); }
+.button:hover { --btn: var(--ui-hover); color: var(--ui-on-action); text-decoration: underline; }
+.button:active { --btn: var(--ui-active); text-decoration: underline double; }
+.button-secondary:hover, .button-secondary:active { color: var(--btn); }
+.button[disabled] { background: var(--ui-disabled); color: var(--ui-muted); border: 2px dashed var(--ui-edge); text-decoration: none; cursor: not-allowed; }
+.button-row { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+
+/* ---------- Forms ---------- */
 .form-field { margin-bottom: var(--space-6); }
 .form-field label { display: block; font-weight: 700; margin-bottom: var(--space-2); }
-.form-field .hint { display: block; font-size: var(--text-sm); margin-bottom: var(--space-2); }
-.form-field input, .form-field textarea, .form-field select { width: 100%; min-height: var(--target-min); padding: var(--space-3); border: 2px solid var(--color-text); border-radius: var(--radius); font: inherit; color: inherit; background: var(--color-bg); }
+.form-field .hint { display: block; font-size: var(--fs-sm); margin-bottom: var(--space-2); }
+.form-field input, .form-field textarea, .form-field select { width: 100%; min-height: var(--target-min); padding: var(--space-3); border: 2px solid var(--ui-edge); border-radius: var(--radius); font: inherit; color: var(--ui-body); background: var(--ui-field); caret-color: var(--ui-action); }
+.form-field :is(input, textarea, select):hover { border-color: var(--ui-action); }
+.form-field :is(input, textarea, select)[aria-invalid="true"] { border-style: dashed; border-color: var(--ui-body); }
 .form-check { display: flex; gap: var(--space-3); align-items: flex-start; margin-bottom: var(--space-6); }
-.form-check input { width: 1.5rem; height: 1.5rem; margin-top: 0.15rem; flex: none; }
+.form-check input { width: 1.5rem; height: 1.5rem; margin-top: 0.15rem; flex: none; accent-color: var(--ui-action); }
 .form-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.form-status { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius); font-weight: 700; }
+/* The message says in words whether it worked; the border style is a second cue. */
+.form-status { margin-top: var(--space-4); padding: var(--space-4); border: 2px solid var(--ui-edge); border-radius: var(--radius); font-weight: 700; }
 .form-status:empty { display: none; }
-.form-status[data-state="error"] { color: var(--color-error); border: 2px solid currentColor; }
-.form-status[data-state="success"] { color: var(--color-success); border: 2px solid currentColor; }
+.form-status[data-state="error"] { border-style: dashed; }
 
-.article-meta { color: var(--color-text-muted); font-size: var(--text-sm); }
+.article-meta { color: var(--ui-muted); font-size: var(--fs-sm); }
 .article-body img { margin-block: var(--space-6); border-radius: var(--radius); }
 .article-body figure { margin: var(--space-8) 0; }
-.article-body figcaption { font-size: var(--text-sm); }
+.article-body figcaption { font-size: var(--fs-sm); }
 
+@media (forced-colors: active) {
+  .button { border-color: ButtonText; }
+  .button[disabled] { border-color: GrayText; }
+  .site-nav .nav-gateway a { border: 1px solid ButtonText; }
+  :focus-visible { outline-color: Highlight; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
