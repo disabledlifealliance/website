@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Resources | disAbled Life Alliance</title>
-    <meta name="description" content="Read updates and stories from the disAbled Life community about disability and aging-in-place innovation.">
+    <title>News, updates and stories | disAbled Life Alliance</title>
+    <meta name="description" content="Newsletters, press releases, Gateway updates and stories from the disAbled Life community.">
     <link rel="canonical" href="https://disabledlifealliance.com/blog/">
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/base.css">
@@ -47,46 +47,131 @@
     </header>
     <main id="main" tabindex="-1" class="marketing-home">
       <section class="page-hero dla-inverse" aria-labelledby="page-heading">
+        <svg class="hero-arc" viewBox="0 0 520 520" aria-hidden="true"><path d="M60 520 A460 460 0 0 1 520 60" fill="none" stroke="currentColor" stroke-width="90"/><path d="M230 520 A290 290 0 0 1 520 230" fill="none" stroke="currentColor" stroke-width="40" opacity="0.6"/></svg>
         <div class="container">
-          <div class="reading">
-            <p class="eyebrow">Resources</p>
-            <h1 id="page-heading">News, updates and stories</h1>
-            <p class="home-intro">Read updates and stories from the disAbled Life community about disability and aging-in-place innovation.</p>
-          </div>
+          <p class="eyebrow">Insights</p>
+          <h1 id="page-heading">News, updates and stories</h1>
+          <p class="home-intro">Newsletters, press releases, Gateway updates and stories from the disAbled Life community.</p>
         </div>
       </section>
 
-      <section class="container home-section" aria-labelledby="latest-articles">
-        <div class="reading">
-          <h2 id="latest-articles">Latest articles</h2>
-          <ul>
-            <li>
-              <a href="/blog/exploring-the-innovation-gateway/">Exploring the Innovation Gateway</a><br>
-              <time datetime="2026-12-08">December 8, 2026</time> &middot; Guide
+      <section class="section" aria-label="Articles">
+        <div class="container">
+          <!-- news-filters.js shows these controls. Without JavaScript the page lists every article as cards. -->
+          <div data-news-controls hidden>
+            <div class="filters" role="group" aria-label="Filter articles">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="newsletter" aria-pressed="false">Newsletters</button>
+              <button type="button" data-filter="press-release" aria-pressed="false">Press releases</button>
+              <button type="button" data-filter="gateway-update" aria-pressed="false">Gateway updates</button>
+              <button type="button" data-filter="news" aria-pressed="false">News</button>
+            </div>
+            <div class="news-bar">
+              <p role="status"></p>
+              <div class="view-switch" role="group" aria-label="Layout">
+                <button type="button" data-view="cards" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>Cards</button>
+                <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="2" width="4" height="3" rx="0.6"/><rect x="1.5" y="6.5" width="4" height="3" rx="0.6"/><rect x="1.5" y="11" width="4" height="3" rx="0.6"/><path d="M8 3.5h6.5M8 8h6.5M8 12.5h6.5"/></svg>List</button>
+              </div>
+            </div>
+          </div>
+          <!-- To add an article, copy one <li> to the top of this list. data-type must match one of the filter buttons above. -->
+          <ul class="news-grid news-list">
+            <li class="news-card dla-surface" data-type="press-release">
+              <div class="news-picture"><img src="/assets/img/news/realize-impact-partnership.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2026-10-20">October 20, 2026</time> · Press release</p>
+              <h2><a href="https://disabledlifealliance.com/insights/disabled-life-partners-with-realize-impact-to-make-philanthropic-investments-in-disability-innovation/">disAbled Life Partners with Realize Impact to Make Philanthropic Investments in Disability Innovation</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="newsletter">
+              <div class="news-picture"><img src="/assets/img/news/q3-2026-update.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2026-07-29">July 29, 2026</time> · Newsletter</p>
+              <h2><a href="https://disabledlifealliance.com/insights/innovation-gateway-q3-2026-quarterly-update/">Innovation Gateway Q3 2026 Quarterly Update</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="gateway-update">
+              <div class="news-picture"><img src="/assets/img/news/atdev.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2026-07-16">July 16, 2026</time> · Gateway update</p>
+              <h2><a href="https://disabledlifealliance.com/insights/atdev-engages-disabled-life-to-support-its-next-stage-of-growth/">ATDev Engages disAbled Life to Support Its Next Stage of Growth</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="press-release">
+              <div class="news-picture"><img src="/assets/img/news/resonance-philanthropies.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2026-07-10">July 10, 2026</time> · Press release</p>
+              <h2><a href="https://disabledlifealliance.com/insights/disabled-life-foundation-receives-catalytic-support-from-resonance-philanthropies-to-advance-disability-innovation/">disAbled Life Foundation Receives Catalytic Support from Resonance Philanthropies to Advance Disability Innovation</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="press-release">
+              <div class="news-picture"><img src="/assets/img/news/ability-central-grant.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2026-06-30">June 30, 2026</time> · Press release</p>
+              <h2><a href="https://disabledlifealliance.com/insights/disabled-life-foundation-awarded-60000-grant-from-ability-central-to-accelerate-disability-innovation-ecosystem/">disAbled Life Foundation Awarded $60,000 Grant from Ability Central to Accelerate Disability Innovation Ecosystem</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="press-release">
+              <div class="news-picture"><img src="/assets/img/news/forbes-accessibility-200.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2026-06-22">June 22, 2026</time> · Press release</p>
+              <h2><a href="https://disabledlifealliance.com/insights/disabled-life-alliance-named-to-the-2026-forbes-accessibility-200-recognizing-global-leadership-in-disability-innovation/">disAbled Life Alliance Named to the 2026 Forbes Accessibility 200, Recognizing Global Leadership in Disability Innovation</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="press-release">
+              <div class="news-picture"><img src="/assets/img/news/all-stage-partnership.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2026-02-19">February 19, 2026</time> · Press release</p>
+              <h2><a href="https://disabledlifealliance.com/insights/the-disabled-life-alliance-partners-with-all-stage-to-power-investment-platform-and-scale-impact-across-the-50-trillion-disability-economy/">The disAbled Life Alliance Partners with All Stage to Power Investment Platform and Scale Impact Across the Disability Economy</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="newsletter">
+              <div class="news-picture"><img src="/assets/img/news/july-2025-update.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2025-07-13">July 13, 2025</time> · Newsletter</p>
+              <h2><a href="https://disabledlifealliance.com/insights/disabled-life-alliance-july-update/">disAbled Life Alliance / July Update</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><img src="/assets/img/news/forbes-future-of-accessibility.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2025-06-27">June 27, 2025</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/the-future-of-accessibility-dla-featured-in-forbes/">The Future of Accessibility: DLA Featured in Forbes</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><img src="/assets/img/news/amputee-coalition-conference.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2023-08-03">August 3, 2023</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/disabled-life-alliance-founder-paul-kent-to-present-at-the-annual-amputee-coalition-conference-on-august-4th-2023/">disAbled Life Alliance Founder Paul Kent to Present at the annual Amputee Coalition Conference on August 4th, 2023</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="press-release">
+              <div class="news-picture"><img src="/assets/img/news/access-to-prosthetics.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2023-03-23">March 23, 2023</time> · Press release</p>
+              <h2><a href="https://disabledlifealliance.com/insights/despite-rapid-advances-in-prosthetic-technology-an-estimated-60-of-amputees-lack-access-to-a-prosthetic-device-because-of-disparities-in-healthcare-insurance-access-and-many-other-factors/">Despite rapid advances in prosthetic technology, an estimated 60% of amputees lack access to a prosthetic device because of disparities in healthcare, insurance, access, and many other factors.</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="press-release">
+              <div class="news-picture"><img src="/assets/img/news/alliance-launch.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2023-01-19">January 19, 2023</time> · Press release</p>
+              <h2><a href="https://disabledlifealliance.com/insights/disabled-life-alliance-launches-innovative-approach-to-streamline-and-boost-social-impact-for-the-disabled-community/">disAbled Life Alliance Launches Innovative Approach to Streamline and Boost Social Impact for the Disabled Community</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><img src="/assets/img/news/crowdsmart.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2022-11-14">November 14, 2022</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/amplifying-the-voice-of-the-disabled-community-with-crowdsmart/">Amplifying the Voice of the Disabled Community with CrowdSmart</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><img src="/assets/img/news/boston-marathon-choosing-hope.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2022-04-14">April 14, 2022</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/boston-marathon-2022-choosing-hope/">Boston Marathon 2022 — Choosing Hope</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><img src="/assets/img/news/boston-marathon-paul-kent.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2022-04-14">April 14, 2022</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/paul-kent-running-boston-marathon-less-than-18-months-after-double-amputation/">Paul Kent Running Boston Marathon Less Than 18 Months After Double Amputation</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><img src="/assets/img/news/next-step.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2022-04-14">April 14, 2022</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/pauls-story-of-limb-difference-why-he-chose-next-step-returning-to-athletics-on-prosthetic-legs/">Paul’s Story of Limb Difference – Why He Chose Next Step – Returning To Athletics on Prosthetic Legs</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="17" cy="19" r="3.5"/><path d="M6 33l10-10 8 8 5-5 13 13"/></svg></div>
+              <p><time datetime="2022-02-22">February 22, 2022</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/augmented-documentary-an-ingenious-new-technology-allows-prosthetic-legs-to-move-and-feel-like-the-real-thing/">Augmented Documentary: An ingenious new technology allows prosthetic legs to move and feel like the real thing.</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="17" cy="19" r="3.5"/><path d="M6 33l10-10 8 8 5-5 13 13"/></svg></div>
+              <p><time datetime="2021-12-01">December 1, 2021</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/a-genetic-issue-was-ruining-his-life-so-he-had-his-legs-amputated/">A genetic issue was ruining his life. So he had his legs amputated</a></h2>
+            </li>
+            <li class="news-card dla-surface" data-type="news">
+              <div class="news-picture"><img src="/assets/img/news/amplitude-interview.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></div>
+              <p><time datetime="2021-12-01">December 1, 2021</time> · News</p>
+              <h2><a href="https://disabledlifealliance.com/insights/paul-kent-amputee-financier-puts-skin-in-the-game/">Paul Kent, Amputee Financier, Puts Skin in the Game</a></h2>
             </li>
           </ul>
-        </div>
-      </section>
-
-      <section class="container home-section">
-        <div class="reading newsletter-card dla-surface">
-          <h2 id="newsletter" tabindex="-1">Newsletter signup</h2>
-          <p>Get email updates from disAbled Life Alliance about disability innovation, resources, and news.</p>
-          <p>Both fields are required.</p>
-          <p id="newsletter-preview-note"><strong>Review preview.</strong> Use a test email address. This demo keeps your entry on this page.</p>
-          <form method="post" aria-labelledby="newsletter" aria-describedby="newsletter-preview-note" data-newsletter-preview>
-            <div class="form-field">
-              <label for="newsletter-email">Email address</label>
-              <input id="newsletter-email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <label class="form-check newsletter-consent">
-              <input id="newsletter-consent" name="consent" type="checkbox" required>
-              <span>I agree to receive the disAbled Life Alliance newsletter by email.</span>
-            </label>
-            <button class="button" type="submit" disabled>Try newsletter signup</button>
-            <p class="newsletter-status" role="status" aria-atomic="true"></p>
-          </form>
-          <p data-newsletter-inactive>Turn on JavaScript to try newsletter signup in this preview.</p>
         </div>
       </section>
     </main>
@@ -128,6 +213,6 @@
       </div>
     </footer>
     <script src="/assets/js/site-nav.js" defer></script>
-    <script src="/assets/js/newsletter-preview.js" defer></script>
+    <script src="/assets/js/news-filters.js" defer></script>
   </body>
 </html>
