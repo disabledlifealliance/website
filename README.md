@@ -23,7 +23,7 @@ Use this prompt for a first edit. Replace the text in brackets with your wording
 Follow AGENTS.md. Start a new branch from the agreed base. On [page], change “[old text]” to “[new text]”. Run npm test and report the result. Open a draft pull request if the checks pass and give me its preview link when available. Stop before merging.
 ```
 
-For a follow-up to an open draft, continue on that draft’s branch. For a separate edit, use `main` as the base. To add a Resources article, use `blog/_template/` and add the entry to `blog/index.html`. Preview the page and merge when you want it to go live.
+For a follow-up to an open draft, continue on that draft’s branch. For a separate edit, use `main` as the base. To add an article or newsletter, follow [docs/articles.md](docs/articles.md). Preview the page and merge when you want it to go live.
 
 ## Folder layout
 
@@ -32,9 +32,11 @@ For a follow-up to an open draft, continue on that draft’s branch. For a separ
 | `index.html`, `*/index.html` | Pages. Each folder is one web address, for example `contact/index.html` is `/contact/`. |
 | `blog/` | The News page and new articles. `blog/_template/` is the template to copy for each new article. |
 | `insights/` | The 19 articles moved from WordPress. They keep their WordPress addresses, so they need no redirects. New articles go in `blog/`. |
+| `docs/articles.md` | How to add, edit and publish articles and newsletters. |
 | `assets/css/tokens.css` | Colors, fonts and spacing shared with the Innovation Gateway. Change these values only here. |
 | `assets/css/base.css` | Shared page styles. |
 | `assets/css/gateway-drawer.css`, `assets/js/gateway-drawer.js` | The "Explore the Gateway" drawer. Maintained by the Gateway team; please don't edit. |
+| `assets/js/latest-newsletters.js` | Shows the three newest newsletters on the home page, read from the list in `blog/index.html`. |
 | `assets/js/hubspot-form.js` | Sends contact and newsletter forms to HubSpot. |
 | `assets/fonts/` | Self-hosted fonts (Lexend for headings, Atkinson Hyperlegible Next for body text), both under the SIL Open Font License. |
 | `vercel.json` | Hosting settings: security headers and redirects. Changes need review by the Gateway team. |
@@ -57,7 +59,8 @@ Forms post directly to HubSpot's public form-submission endpoint. No API key is 
 ## Launch checklist (website-specific)
 
 - [ ] Replace `robots.txt` with the launch version (instructions inside the file) and add `sitemap.xml`.
-- [ ] Add a 301 redirect in `vercel.json` for every old WordPress address, including all 19 articles.
+- [ ] Every old WordPress address has a page or a redirect in `vercel.json`. The 19 articles keep their addresses.
+- [ ] Nothing depends on WordPress. `npm test` checks the files; before the old server is switched off, test the whole site with it blocked.
 - [ ] Real HubSpot Portal and Form IDs in every form, with a test submission received in HubSpot.
 - [ ] Analytics added and allowed in the security policy in `vercel.json` (needs approval).
 - [ ] Gateway drawer routes confirmed against the live Gateway.
