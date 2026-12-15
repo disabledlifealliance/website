@@ -4,6 +4,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/blog/_template/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
       "source": "/insights/",
       "destination": "/blog/",
       "permanent": true
