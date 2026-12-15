@@ -39,16 +39,28 @@ let failures = 0;
 for (const vp of [{ name: "desktop", width: 1280, height: 800 }, { name: "phone", width: 375, height: 740 }]) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
   const page = await context.newPage();
+  // The open drawer embeds the live Gateway in an iframe. This test checks the website, so the Gateway is
+  // replaced by a small local stand-in page (the Gateway has its own accessibility test).
+  await context.route("https://gateway.disabledlifealliance.com/**", (route) => route.fulfill({
+    status: 200, contentType: "text/html",
+    body: '<!doctype html><html lang="en"><head><title>Innovation Gateway (test stand-in)</title></head><body><main><h1>Innovation Gateway</h1><p>Test stand-in.</p></main></body></html>',
+  }));
   for (const path of pages) {
     await page.goto(base + path);
     for (const state of ["closed", "open"]) {
       if (state === "open") {
-        const tab = page.locator(".gw-tab");
-        if (!(await tab.count())) continue;
+        // Under 768px the tab is a plain link to the Gateway and there is no panel to open.
+        const tab = page.locator("button.gw-tab");
+        if (!(await tab.count()) || !(await tab.isVisible())) continue;
         await tab.click();
         await page.waitForSelector(".gw-drawer[open]");
       }
-      const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+      // With the drawer open, the page behind is inert (hidden from assistive technology) and was already
+      // checked in the "closed" run, so the open run checks the panel and the Gateway frame inside it.
+      // Without this, axe still counts the inert page's <main> next to the frame's <main> (landmark-unique).
+      const axe = new AxeBuilder({ page });
+      if (state === "open") axe.include(".gw-drawer");
+      const r = await axe.withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
       if (r.violations.length) {
         failures += r.violations.length;
         console.error(`\n${vp.name} ${path} (drawer ${state}):`);
@@ -62,4 +74,4 @@ for (const vp of [{ name: "desktop", width: 1280, height: 800 }, { name: "phone"
 await browser.close();
 server.close();
 if (failures) { console.error(`\n${failures} accessibility problem(s) found.`); process.exit(1); }
-console.log(`No automated accessibility problems on ${pages.length} pages (desktop and phone, drawer closed and open).`);
+console.log(`No automated accessibility problems on ${pages.length} pages (desktop and phone; drawer closed, and open where the screen is wide enough for the panel).`);

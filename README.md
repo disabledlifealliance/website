@@ -35,7 +35,7 @@ For a follow-up to an open draft, continue on that draft’s branch. For a separ
 | `docs/articles.md` | How to add, edit and publish articles and newsletters. |
 | `assets/css/tokens.css` | Colors, fonts and spacing shared with the Innovation Gateway. Change these values only here. |
 | `assets/css/base.css` | Shared page styles. |
-| `assets/css/gateway-drawer.css`, `assets/js/gateway-drawer.js` | The "Explore the Gateway" drawer. Maintained by the Gateway team; please don't edit. |
+| `assets/css/gateway-drawer.css`, `assets/js/gateway-drawer.js` | The orange "Gateway" tab and drawer (Ben C's design, 15 December 2026). On screens 768px and wider it opens the real Gateway in a panel (an iframe); on phones it links to the Gateway. How it works and the message contract with the Gateway are described at the top of the script. Coordinate changes with the Gateway team. |
 | `assets/js/latest-newsletters.js` | Shows the three newest items of any type on the home page, read from the list in `blog/index.html`. |
 | `assets/js/hubspot-form.js` | Sends contact and newsletter forms to HubSpot. |
 | `assets/fonts/` | Self-hosted fonts (Lexend for headings, Atkinson Hyperlegible Next for body text), both under the SIL Open Font License. |
@@ -63,6 +63,6 @@ Forms post directly to HubSpot's public form-submission endpoint. No API key is 
 - [ ] Nothing depends on WordPress. `npm test` checks the files; before the old server is switched off, test the whole site with it blocked.
 - [ ] Real HubSpot Portal and Form IDs in every form, with a test submission received in HubSpot.
 - [ ] Analytics added and allowed in the security policy in `vercel.json` (needs approval).
-- [ ] Gateway drawer routes confirmed against the live Gateway.
+- [ ] Gateway drawer tested against the live Gateway: the Gateway allows this site to frame it (its `frame-ancestors`), and sends the `ready` and `close` messages.
 - [ ] Manual keyboard and screen reader pass on every page, and Ben Chutz's visual review.
 - [ ] Confirm the fallback contact email shown on form errors.
