@@ -98,7 +98,7 @@
 .bridge-deck { fill: var(--diagram-2); stroke: var(--diagram-2); stroke-linejoin: round; }
 .bridge-strike { fill: none; stroke: var(--action-primary); stroke-linecap: round; stroke-linejoin: round; }
 
-/* Article cards: on Home, filled in from WordPress by latest-newsletters.js, and on News */
+/* Article cards: on News, and on Home where latest-newsletters.js copies the newest newsletters */
 .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr)); gap: 0.875rem; list-style: none; margin: 0; padding: 0; }
 .news-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border-decorative); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 .news-picture { position: relative; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border-decorative); background: var(--graphic-tint); }

@@ -34,6 +34,51 @@
       "permanent": true
     },
     {
+      "source": "/feed/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/board/:slug/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/astrid-hendren/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/dan-pinagro/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/janet-labreck/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/john-parker/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/paul-pk-kent/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/todd-wade/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/apply-for-innovation-gateway/",
+      "destination": "https://gateway.disabledlifealliance.com/apply/",
+      "permanent": true
+    },
+    {
       "source": "/disabled-life-innovation-gateway/",
       "destination": "https://gateway.disabledlifealliance.com/",
       "permanent": true
@@ -450,7 +495,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://disabledlifealliance.com; font-src 'self'; connect-src 'self' https://api.hsforms.com https://disabledlifealliance.com; form-action 'self' https://gateway.disabledlifealliance.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.hsforms.com; form-action 'self' https://gateway.disabledlifealliance.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",
