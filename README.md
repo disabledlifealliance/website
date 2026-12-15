@@ -36,7 +36,7 @@ For a follow-up to an open draft, continue on that draft’s branch. For a separ
 | `assets/css/tokens.css` | Colors, fonts and spacing shared with the Innovation Gateway. Change these values only here. |
 | `assets/css/base.css` | Shared page styles. |
 | `assets/css/gateway-drawer.css`, `assets/js/gateway-drawer.js` | The "Explore the Gateway" drawer. Maintained by the Gateway team; please don't edit. |
-| `assets/js/latest-newsletters.js` | Shows the three newest newsletters on the home page, read from the list in `blog/index.html`. |
+| `assets/js/latest-newsletters.js` | Shows the three newest items of any type on the home page, read from the list in `blog/index.html`. |
 | `assets/js/hubspot-form.js` | Sends contact and newsletter forms to HubSpot. |
 | `assets/fonts/` | Self-hosted fonts (Lexend for headings, Atkinson Hyperlegible Next for body text), both under the SIL Open Font License. |
 | `vercel.json` | Hosting settings: security headers and redirects. Changes need review by the Gateway team. |

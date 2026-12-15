@@ -8,8 +8,8 @@ Two places hold everything:
 | The article itself | Its own folder: `blog/<slug>/index.html`. The 19 older articles are in `insights/<slug>/`, so their addresses stay the same. |
 | The record of every article: title, date, type, picture and link | The list in `blog/index.html`, one `<li>` each, newest first |
 
-The News page shows that list. The home page reads the same list and shows the three newest newsletters,
-so a new newsletter appears there by itself. Never edit the home page to add one.
+The News page shows that list. The home page reads the same list and automatically shows the three newest items
+of any type. Never edit the home page to add an article.
 
 ## For Ben: what to send Claude Code
 
@@ -53,7 +53,7 @@ Read the preview, ask for changes in the same conversation, then approve and mer
    - both dates and the type
    - the address and the headline, word for word as in the article's `<h1>`
 7. Run `npm test`. It fails if the list and the article disagree, an article is missing from the list, the order is wrong, or anything points to WordPress.
-8. Look at the article, the News page and (for a newsletter) the home page, on a phone-sized and a desktop-sized screen, in light and dark mode.
+8. Look at the article, the News page and (for one of the three newest items) the home page, on a phone-sized and a desktop-sized screen, in light and dark mode.
 9. Open a draft pull request with the preview link. Stop there. A person merges it.
 
 ## Other changes
