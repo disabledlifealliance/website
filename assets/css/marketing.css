@@ -18,6 +18,10 @@
 /* The quarter arc from the logo. Decorative. */
 .hero-arc { position: absolute; z-index: -1; inset-inline-end: -120px; inset-block-end: -160px; width: 520px; height: 520px; color: var(--graphic-on-dark); pointer-events: none; }
 @media (max-width: 43.75rem) { .hero-arc { width: 340px; height: 340px; inset-block-end: -150px; } }
+/* Outline buttons in a Deep hero get a solid Deep fill so the arc never shows behind their text (keeps 4.5:1). */
+.page-hero.dla-inverse .button-secondary { background-color: var(--background-inverse); }
+/* Same for in-page links in a Deep hero: a Deep backing that doesn't move the text. */
+.page-hero.dla-inverse .page-jump :is(a, span) { margin-inline: -0.25rem; padding-inline: 0.25rem; border-radius: 0.25rem; background-color: var(--background-inverse); }
 
 .section { padding-block: 6rem; }
 .section-roomy { padding-block: 8rem; }
@@ -98,7 +102,7 @@
 .bridge-deck { fill: var(--diagram-2); stroke: var(--diagram-2); stroke-linejoin: round; }
 .bridge-strike { fill: none; stroke: var(--action-primary); stroke-linecap: round; stroke-linejoin: round; }
 
-/* Article cards: on News, and on Home where latest-newsletters.js copies the newest newsletters */
+/* Article cards: on News, and on Home where latest-newsletters.js copies the newest items */
 .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr)); gap: 0.875rem; list-style: none; margin: 0; padding: 0; }
 .news-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border-decorative); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 .news-picture { position: relative; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--border-decorative); background: var(--graphic-tint); }
