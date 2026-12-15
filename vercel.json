@@ -4,6 +4,36 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/insights/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/what-we-do/",
+      "destination": "/alliance/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-foundation/",
+      "destination": "/foundation/",
+      "permanent": true
+    },
+    {
       "source": "/disabled-life-innovation-gateway/",
       "destination": "https://gateway.disabledlifealliance.com/",
       "permanent": true
