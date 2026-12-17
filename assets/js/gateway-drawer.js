@@ -29,7 +29,9 @@
       { type: "close" }                          closes the panel (Escape pressed inside the frame)
   - While the panel is open, the same orange tab sits on the panel's left edge and closes it.
   - Native <dialog>: focus moves into the panel, Escape closes it, the page behind is inert,
-    and focus returns to the tab on close. The CSS respects reduced motion.
+    and focus returns to the tab, or to the link that opened it, on close. The CSS respects reduced motion.
+  - A link with the data-gateway-open attribute, such as "Explore the Gateway" in the menu, opens the same
+    panel. Its href is the full Gateway, so it still reaches the listings if the drawer can't run.
 */
 (function () {
   "use strict";
@@ -163,8 +165,10 @@
       timer = window.setTimeout(finish, 700); // safety net: never leave the panel half open
     }
 
-    function open() {
+    var opener = tab; // where focus goes when the panel closes
+    function open(from) {
       if (dialog.open) return;
+      opener = from || tab;
       ensureFrame();
       dialog.showModal();
       tab.setAttribute("aria-expanded", "true");
@@ -180,6 +184,8 @@
     tab.addEventListener("click", function () { if (skipClick) { skipClick = false; return; } open(); });
     close.addEventListener("click", shut);
     travel.addEventListener("click", function () { if (skipClick) { skipClick = false; return; } shut(); });
+    // One Escape closes one thing: keep the key from also folding the phone menu behind the panel.
+    dialog.addEventListener("keydown", function (e) { if (e.key === "Escape") e.stopPropagation(); });
     // Escape: slide closed, like the buttons. (If the browser closes the dialog itself, "close" below tidies up.)
     dialog.addEventListener("cancel", function (e) { e.preventDefault(); shut(); });
     dialog.addEventListener("close", function () {
@@ -189,11 +195,29 @@
       dialog.style.removeProperty("--gw-drag-y");
       closing = false;
       tab.setAttribute("aria-expanded", "false");
-      tab.focus();
+      (opener.getClientRects().length ? opener : tab).focus(); // the menu may have folded away since
+      opener = tab;
     });
     // Clicking the dimmed area outside the panel closes it.
     dialog.addEventListener("click", function (e) {
       if (e.target === dialog) shut();
+    });
+
+    // Links on the page that open the panel. They act as buttons here, so they are announced as buttons and
+    // answer to Space as well as Enter. Opening one in a new tab (Command, Control, Shift) still works.
+    document.querySelectorAll("a[data-gateway-open]").forEach(function (link) {
+      link.setAttribute("role", "button");
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(link);
+      });
+      link.addEventListener("keydown", function (e) {
+        if (e.key !== " ") return;
+        e.preventDefault(); // Space would scroll the page
+        if (!e.repeat) open(link);
+      });
     });
 
     // ---- Dragging the bottom bar (same screens as the CSS bottom bar). ----
