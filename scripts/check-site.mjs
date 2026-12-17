@@ -2,8 +2,9 @@
 // Fails the pull request if a page breaks one of the site rules in AGENTS.md.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SKIP = new Set(["node_modules", ".git", ".github", "scripts"]);
 const files = [];
 (function walk(dir) {
@@ -16,6 +17,11 @@ const files = [];
 })(ROOT);
 
 const problems = [];
+// Keep the unapproved guide out of search results until it joins the News list.
+const draft = "blog/exploring-the-innovation-gateway/";
+if (readFileSync(join(ROOT, "sitemap.xml"), "utf8").includes(draft)) {
+  problems.push("sitemap.xml: remove the draft Gateway guide.");
+}
 const SECRET = [/sk-[A-Za-z0-9_-]{20,}/, /pat-[a-z0-9]{2,}-[0-9a-f-]{20,}/i, /ghp_[A-Za-z0-9]{30,}/, /AKIA[0-9A-Z]{16}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /xox[baprs]-[A-Za-z0-9-]{10,}/];
 
 for (const f of files) {
@@ -24,6 +30,9 @@ for (const f of files) {
   for (const re of SECRET) if (re.test(s)) problems.push(`${rel}: looks like it contains a password, token or key. Remove it; secrets never go in this repo.`);
   if (!f.endsWith(".html")) continue;
   const need = (cond, msg) => { if (!cond) problems.push(`${rel}: ${msg}`); };
+  if (f === join(ROOT, draft, "index.html")) {
+    need(s.includes('<meta name="robots" content="noindex">'), "the draft Gateway guide needs noindex.");
+  }
   need(/<html[^>]*\blang="[a-z-]+"/i.test(s), 'the <html> tag needs lang="en".');
   need(/<title>[^<]{3,}<\/title>/i.test(s), "needs a <title>.");
   need(/<meta name="description" content="[^"]{20,}"/i.test(s), "needs a meta description (20+ characters).");

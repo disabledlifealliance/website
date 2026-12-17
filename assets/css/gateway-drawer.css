@@ -1,62 +1,228 @@
-/* Innovation Gateway drawer. Built and maintained by the Gateway team; please don't edit it on the website side.
-   Desktop: a tab fixed to the right edge. Mobile (under 48em): a bar fixed to the bottom.
-   Uses tokens.css. */
+/* Innovation Gateway drawer. Design: Ben C's concept "disAbled Life Concept with Gateway Drawer", 15 December 2026, 12:51 PM.
+   Goes with assets/js/gateway-drawer.js. Uses tokens.css.
+
+   Two layouts, on every page:
+   - 48em (768px) wide and up, and at least 31.25em (500px) tall: Ben C's orange side tab on the right edge.
+     From 1240px it sits in the gutter beside the 68rem content column; from 768 to 1239px the page content is
+     inset on the right to make room for it (as Ben C's file does), so it never covers page text (audit item 21).
+     The panel is 90% of the window wide and slides in from the right. While it is open the tab travels with
+     it, on the panel's left edge, and closes it.
+   - Phones (under 48em wide) and short screens (under 31.25em tall, a phone held sideways): the same orange
+     tab as a bar fixed to the bottom, with a handle. The panel is a sheet that slides up; the bar rides on
+     top of the open sheet and closes it. The bar can be tapped or dragged.
+   The panel is a modal <dialog> holding the Gateway in an iframe. Closing slides it back at the opening speed.
+   The panel sets its own light and dark colours (Ben C's palette) so it reads correctly in both (launch audit item 3). */
+
+:root {
+  /* Ben C's tab colours. Orange #EE7A55 with dark ink #241008 (6.55:1); hover #F4916F (7.92:1). */
+  --gw-tab-bg: #EE7A55;
+  --gw-tab-hover: #F4916F;
+  --gw-tab-ink: #241008;
+  --gw-tab-grip: rgb(36 16 8 / 0.45);
+  --gw-bar-h: 3.5rem; /* height of the bottom bar (handle above, label below) */
+}
+
+/* ---------- Tab ---------- */
 .gw-tab {
-  position: fixed; z-index: 900; right: 0; top: 50%; transform: translateY(-50%);
-  min-width: var(--target-min); min-height: 9rem; padding: var(--space-4) var(--space-2);
-  writing-mode: vertical-rl; rotate: 180deg;
-  border: 2px solid var(--dl-white); border-right: 0; border-radius: 0 var(--radius) var(--radius) 0;
-  background: var(--color-surface-strong); color: var(--color-on-strong);
-  font: 700 var(--text-sm)/1.2 var(--font-heading); letter-spacing: 0.04em; cursor: pointer;
+  position: fixed; z-index: 900; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; gap: 0.625rem;
+  margin: 0; cursor: pointer; text-decoration: none;
+  /* No visible edge (Ben L, 15 December 2026). The label and icon in dark ink (6.55:1 on the orange) identify
+     the control; the orange alone is 2.39 to 2.78:1 on pale pages. The border stays in the box, transparent,
+     so the size is unchanged and Windows high-contrast mode still draws an edge (see forced-colors below). */
+  border: 2px solid transparent;
+  background: var(--gw-tab-bg); color: var(--gw-tab-ink);
+  font: 700 var(--text-sm)/1.2 var(--font-heading); letter-spacing: 0.01em;
+  box-shadow: 0 1px 2px rgb(16 40 48 / 0.06), 0 10px 28px rgb(16 40 48 / 0.10);
 }
-.gw-tab:hover { background: var(--dl-eyebrow-blue); }
-.gw-tab:focus-visible { outline: var(--focus-ring-on-dark); outline-offset: 2px; }
+.gw-tab:hover { background: var(--gw-tab-hover); color: var(--gw-tab-ink); text-decoration: none; }
+.gw-tab:active { color: var(--gw-tab-ink); }
+/* Ring drawn inside the tab in its own ink colour (6.55:1 on the orange), so it is always fully visible,
+   whatever page colour is behind the tab and when the tab is a bar on the bottom edge (audit item 22). */
+.gw-tab:focus-visible { outline: 3px solid var(--gw-tab-ink); outline-offset: -7px; }
+.gw-ico { width: 20px; height: 20px; flex: none; }
+.gw-chev { width: 14px; height: 14px; flex: none; }
+.gw-tab-button[aria-expanded="true"] { visibility: hidden; }
+/* No transitions on the tab, so it is visible again the moment the panel closes and can take focus back.
+   (Under reduced motion base.css gives every element a 0.01ms transition, which would keep it hidden
+   for a frame and lose the focus return.) */
+.gw-tab, .gw-tab * { transition-property: none; }
 
-.gw-drawer {
-  position: fixed; inset: 0 0 0 auto; margin: 0; width: var(--drawer-width); max-width: 100vw;
-  height: 100dvh; max-height: 100dvh; padding: 0; border: 0;
-  background: var(--color-bg); color: var(--color-text); box-shadow: -0.5rem 0 2rem rgb(12 58 71 / 0.25);
-  font-family: var(--font-body);
+/* Side tab, as in Ben C's design. The travelling tab on the open panel has the same shape. */
+.gw-tab-button, .gw-tab-travel {
+  right: 0; top: 50%; translate: 0 -50%;
+  flex-direction: column; gap: 0.625rem;
+  width: 68px; min-height: 210px; padding: 1.375rem 0.375rem;
+  border-right: 0; border-radius: 14px 0 0 14px;
 }
-.gw-drawer::backdrop { background: rgb(12 58 71 / 0.55); }
-.gw-drawer[open] { animation: gw-in-right 180ms ease-out; }
-@keyframes gw-in-right { from { translate: 100% 0; } to { translate: 0 0; } }
+:is(.gw-tab-button, .gw-tab-travel) .gw-tab-label { writing-mode: vertical-rl; rotate: 180deg; font-size: 1.125rem; font-weight: 600; }
+/* The handle belongs to the bottom bar only (below). */
+.gw-grip { display: none; }
 
-.gw-inner { display: flex; flex-direction: column; gap: var(--space-6); min-height: 100%; padding: var(--space-6); }
-.gw-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
-.gw-head h2 { margin: 0; font-size: var(--text-xl); }
-.gw-close {
-  flex: none; min-width: var(--target-min); min-height: var(--target-min);
-  border: 2px solid var(--color-text); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text);
-  font: 700 var(--text-sm)/1 var(--font-body); cursor: pointer;
-}
-.gw-close:focus-visible, .gw-drawer a:focus-visible, .gw-drawer input:focus-visible, .gw-drawer button:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-.gw-intro { margin: 0; }
-.gw-search label { display: block; font-weight: 700; margin-bottom: var(--space-2); }
-.gw-search-row { display: flex; gap: var(--space-2); }
-.gw-search input { flex: 1; min-width: 0; min-height: var(--target-min); padding: var(--space-3); border: 2px solid var(--color-text); border-radius: var(--radius); font: inherit; }
-.gw-search button, .gw-cta {
-  display: inline-flex; align-items: center; justify-content: center; min-height: var(--target-min); padding: var(--space-3) var(--space-4);
-  border: 2px solid var(--color-surface-strong); border-radius: var(--radius); background: var(--color-surface-strong); color: var(--color-on-strong);
-  font: 700 var(--text-base)/1.2 var(--font-body); text-decoration: none; cursor: pointer;
-}
-.gw-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-.gw-links a { display: flex; align-items: center; min-height: var(--target-min); padding: var(--space-2) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg-alt); color: var(--color-text); font-weight: 700; text-decoration: none; }
-.gw-links a:hover { text-decoration: underline; }
-.gw-foot { margin-top: auto; display: grid; gap: var(--space-3); }
-
-@media (max-width: 47.99em) {
-  .gw-tab {
-    top: auto; bottom: 0; left: 0; right: 0; transform: none; rotate: 0deg; writing-mode: horizontal-tb;
-    width: 100%; min-height: var(--target-min); padding: var(--space-3) var(--space-4);
-    border: 0; border-top: 2px solid var(--dl-white); border-radius: 0;
+/* 768 to 1239px wide: the content column would run under the side tab, so inset it on the right.
+   Only .container (the content column) moves; section backgrounds still run edge to edge. */
+@media (min-width: 48em) and (min-height: 31.25em) and (max-width: 77.49em) {
+  html.gw-has-tab .container {
+    width: min(100% - 2 * var(--space-4) - 72px, var(--site-width));
+    margin-left: max(var(--space-4), (100% - var(--site-width) - 72px) / 2); margin-right: auto;
   }
-  /* Keep focused content from being hidden behind the bar (WCAG 2.4.11). */
-  html.gw-has-tab { scroll-padding-bottom: calc(var(--target-min) + var(--space-4)); }
-  html.gw-has-tab body { padding-bottom: calc(var(--target-min) + var(--space-2)); }
-  .gw-drawer { inset: auto 0 0 0; width: 100vw; height: auto; max-height: 85dvh; border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -0.5rem 2rem rgb(12 58 71 / 0.25); }
-  .gw-drawer[open] { animation-name: gw-in-up; }
-  @keyframes gw-in-up { from { translate: 0 100%; } to { translate: 0 0; } }
 }
-@media (prefers-reduced-motion: reduce) { .gw-drawer[open] { animation: none; } }
+
+/* Bottom bar: phones (under 768px wide) and short screens (under 500px tall, a phone held sideways).
+   It opens a sheet that slides up (see "Bottom sheet" below). The handle says "this slides up", as in
+   phone apps; it is decoration, and the label and arrow carry the meaning. Ben L, 15 December 2026.
+   Arrows: a tab on the bottom edge points up to open and down to close; a side tab points left and right. */
+@media (max-width: 47.99em), (max-height: 31.24em) {
+  .gw-tab-button, .gw-tab-travel {
+    top: auto; translate: none;
+    flex-direction: row; width: 100%; min-height: var(--gw-bar-h); padding: 1.125rem 1.25rem 0.5rem;
+    border: 2px solid transparent; border-bottom: 0; border-radius: 20px 20px 0 0;
+    /* Dragging the bar moves the sheet, not the page behind it. A tap, the keyboard and screen readers work too. */
+    touch-action: none; -webkit-user-select: none; user-select: none;
+  }
+  .gw-tab-button {
+    bottom: 0; left: 0; right: 0;
+    min-height: calc(var(--gw-bar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 24px rgb(16 40 48 / 0.22);
+  }
+  :is(.gw-tab-button, .gw-tab-travel) .gw-tab-label { writing-mode: horizontal-tb; rotate: none; font-size: var(--text-sm); font-weight: 700; }
+  .gw-tab-button .gw-chev { rotate: 90deg; } /* points up: this opens the sheet */
+  .gw-grip {
+    display: block; position: absolute; top: 7px; left: 50%; translate: -50% 0;
+    width: 40px; height: 5px; border-radius: 999px; background: var(--gw-tab-grip);
+  }
+  /* Keep focused content and the end of the page from being hidden behind the bar (WCAG 2.4.11). */
+  html.gw-has-tab { scroll-padding-bottom: calc(var(--gw-bar-h) + var(--space-6)); }
+  html.gw-has-tab body { padding-bottom: calc(var(--gw-bar-h) + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---------- Panel ---------- */
+.gw-drawer {
+  position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0;
+  /* 90% of the window, but always leaving 76px on the left for the travelling tab (a classic scrollbar
+     can take 15px of a 768px window). */
+  width: min(90%, 100% - 76px); max-width: none; height: 100dvh; max-height: 100dvh;
+  overflow: hidden; border-radius: 18px 0 0 18px;
+  /* Panel colours, from Ben C's light and dark themes. Set here, not inherited from the page,
+     so the header always reads correctly (launch audit item 3). Dark values below. */
+  --gwp-bg: #FFFFFF; --gwp-surface: #F2F6F7; --gwp-line: #C4D3D8; --gwp-line-strong: #748990;
+  --gwp-ink: #1B2020; --gwp-ink-2: #3E4446; --gwp-accent: #146585; --gwp-accent-strong: #10516A; --gwp-on-accent: #FFFFFF;
+  color-scheme: light;
+  background: var(--gwp-bg); color: var(--gwp-ink);
+  box-shadow: -12px 0 40px rgb(0 0 0 / 0.25);
+  font-family: var(--font-body);
+  --ui-heading: var(--gwp-ink); --ui-body: var(--gwp-ink); --ui-secondary: var(--gwp-ink-2);
+  --ui-action: var(--gwp-accent); --ui-link-hover: var(--gwp-accent-strong); --ui-active: var(--gwp-accent-strong);
+  --ui-ring: var(--gwp-accent);
+}
+/* Dark mode follows the site setting (device, or data-theme on <html>), like the Gateway inside the frame. */
+:root[data-theme="dark"] .gw-drawer {
+  --gwp-bg: #0D1214; --gwp-surface: #141B1E; --gwp-line: #33434A; --gwp-line-strong: #5A6D73;
+  --gwp-ink: #E6ECEE; --gwp-ink-2: #B6C2C6; --gwp-accent: #6CC6E1; --gwp-accent-strong: #9AD8EC; --gwp-on-accent: #0D1214;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gw-drawer {
+    --gwp-bg: #0D1214; --gwp-surface: #141B1E; --gwp-line: #33434A; --gwp-line-strong: #5A6D73;
+    --gwp-ink: #E6ECEE; --gwp-ink-2: #B6C2C6; --gwp-accent: #6CC6E1; --gwp-accent-strong: #9AD8EC; --gwp-on-accent: #0D1214;
+    color-scheme: dark;
+  }
+}
+.gw-drawer[open] { display: flex; flex-direction: column; }
+/* The dialog box is see-through and does not clip, so the travelling tab can sit outside its left edge.
+   The header and body draw the panel and round its left corners. */
+.gw-drawer { background: transparent; overflow: visible; }
+.gw-head { border-top-left-radius: 18px; overflow: hidden; }
+.gw-body { border-bottom-left-radius: 18px; overflow: hidden; }
+
+/* Travelling tab: the side tab, attached to the panel's left edge in the dimmed area, closing the panel.
+   It moves with the panel's slide-in (it is part of the dialog) and so does not move under reduced motion.
+   The gutter is 10% of the width, at least 76.8px where the panel opens, so the 68px tab always fits. */
+.gw-tab-travel { position: absolute; right: 100%; z-index: 1; box-shadow: -8px 0 24px rgb(0 0 0 / 0.22); }
+.gw-tab-travel .gw-chev { rotate: 180deg; } /* points right: this closes the panel */
+.gw-drawer .gw-tab-travel:focus-visible { outline: 3px solid var(--gw-tab-ink); outline-offset: -7px; }
+
+/* Bottom sheet: on the screens that have the bottom bar, the panel slides up from the bottom edge instead.
+   The orange bar rides on top of the sheet, points down and closes it (tap, or drag it down). */
+@media (max-width: 47.99em), (max-height: 31.24em) {
+  .gw-drawer {
+    --gw-sheet-gap: 2rem; /* a strip of the dimmed page stays visible above the sheet */
+    /* Where the sheet rests when closed: only its orange bar showing, exactly over the page's own bar. */
+    --gw-sheet-rest: calc(100% - var(--gw-bar-h) - env(safe-area-inset-bottom, 0px));
+    inset: auto 0 0 0; width: 100%; border-radius: 0;
+    height: calc(100vh - var(--gw-sheet-gap)); height: calc(100dvh - var(--gw-sheet-gap)); max-height: none;
+  }
+  .gw-tab-travel { position: relative; inset: auto; order: -1; flex: none; box-shadow: 0 -8px 24px rgb(0 0 0 / 0.22); }
+  .gw-tab-travel .gw-chev { rotate: 270deg; } /* points down: this closes the sheet */
+  .gw-head { border-top-left-radius: 0; padding: 0.75rem 1rem 0.625rem; }
+  .gw-body { border-bottom-left-radius: 0; }
+}
+@media (max-height: 31.24em) { .gw-drawer { --gw-sheet-gap: 0px; } }
+.gw-drawer::backdrop { background: rgb(8 24 30 / 0.5); }
+/* While the panel is open the page behind doesn't scroll (wheeling over the dimmed area did scroll it).
+   scrollbar-gutter keeps the scrollbar's space, so the page doesn't jump sideways. */
+html:has(.gw-drawer:modal) { overflow: hidden; scrollbar-gutter: stable; }
+
+.gw-head {
+  position: relative; flex: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 1.125rem clamp(1rem, 3vw, 2.5rem) 0.875rem;
+  background: var(--gwp-surface); border-bottom: 1px solid var(--gwp-line);
+}
+/* Ben C's top stripe: yellow, then Gateway deep blue. */
+.gw-head::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, #FFD400 0 72px, #0F3A49 72px); }
+.gw-title {
+  margin: 0; font: 700 var(--fs-xs, 0.875rem)/1.2 var(--font-body);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gwp-accent);
+}
+.gw-actions { display: flex; align-items: center; gap: 0.625rem; }
+.gw-expand {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--target-min);
+  padding: 0.6875rem 1.125rem; border-radius: 999px; border: 1px solid transparent;
+  background: var(--gwp-accent); color: var(--gwp-on-accent);
+  font: 700 var(--text-sm)/1.2 var(--font-body); text-decoration: none;
+}
+.gw-expand:hover, .gw-expand:active { background: var(--gwp-accent-strong); color: var(--gwp-on-accent); text-decoration: underline; }
+.gw-expand-ico { width: 14px; height: 14px; flex: none; }
+.gw-close {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--gwp-line-strong); border-radius: 50%; background: var(--gwp-bg); color: var(--gwp-ink); cursor: pointer;
+}
+.gw-close:hover { border-color: var(--gwp-accent); color: var(--gwp-accent-strong); }
+.gw-close-ico { width: 18px; height: 18px; }
+.gw-drawer :is(a, button):focus-visible { outline: 3px solid var(--gwp-accent); outline-offset: 3px; }
+
+/* The loading line sits above the frame, not under it, so its link can be clicked and focused if the
+   Gateway does not load. It is hidden when the Gateway reports "ready", and the frame then fills the panel. */
+.gw-body { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--gwp-bg); }
+.gw-loading { flex: none; margin: 0; padding: var(--space-3) clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid var(--gwp-line); color: var(--gwp-ink-2); }
+.gw-loading[hidden] { display: none; }
+.gw-loading a { color: var(--gwp-accent); }
+.gw-frame { display: block; flex: 1; min-height: 0; width: 100%; border: 0; background: transparent; }
+
+/* Motion. The script adds one class at a time: gw-opening, gw-closing, gw-settling (after a drag) or
+   gw-dragging (the sheet follows the finger). Closing mirrors opening: the same distance, 300ms, and the
+   opening curve reversed. People who turn motion off get no slides; the script then closes at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .gw-drawer.gw-opening { animation: gw-in-right 300ms cubic-bezier(.2, .8, .2, 1); }
+  .gw-drawer.gw-opening::backdrop { animation: gw-fade 250ms ease; }
+  .gw-drawer.gw-closing { animation: gw-out-right 300ms cubic-bezier(.8, 0, .8, .2) forwards; }
+  .gw-drawer.gw-closing::backdrop { animation: gw-fade-out 300ms ease forwards; }
+  .gw-drawer.gw-settling { animation: gw-settle 200ms cubic-bezier(.2, .8, .2, 1); }
+  @media (max-width: 47.99em), (max-height: 31.24em) {
+    .gw-drawer.gw-opening { animation-name: gw-in-up; }
+    .gw-drawer.gw-closing { animation-name: gw-out-down; }
+  }
+}
+.gw-drawer.gw-dragging { translate: 0 var(--gw-drag-y, 0px); }
+@keyframes gw-in-right { from { translate: 100% 0; } to { translate: 0 0; } }
+@keyframes gw-out-right { from { translate: 0 0; } to { translate: 100% 0; } }
+@keyframes gw-in-up { from { translate: 0 var(--gw-sheet-rest); } to { translate: 0 0; } }
+@keyframes gw-out-down { from { translate: 0 var(--gw-drag-y, 0px); } to { translate: 0 var(--gw-sheet-rest); } }
+@keyframes gw-settle { from { translate: 0 var(--gw-drag-y, 0px); } to { translate: 0 0; } }
+@keyframes gw-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gw-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+@media (forced-colors: active) { .gw-tab { border-color: ButtonText; } .gw-tab:focus-visible { outline-color: Highlight; } .gw-grip { background: ButtonText; } }
 @media print { .gw-tab, .gw-drawer { display: none !important; } }

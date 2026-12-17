@@ -4,6 +4,156 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/About/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/Alliance/",
+      "destination": "/alliance/",
+      "permanent": true
+    },
+    {
+      "source": "/Blog/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/Capital-providers/",
+      "destination": "/capital-providers/",
+      "permanent": true
+    },
+    {
+      "source": "/Capital-Providers/",
+      "destination": "/capital-providers/",
+      "permanent": true
+    },
+    {
+      "source": "/Contact/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/Foundation/",
+      "destination": "/foundation/",
+      "permanent": true
+    },
+    {
+      "source": "/Gateway/",
+      "destination": "/gateway/",
+      "permanent": true
+    },
+    {
+      "source": "/Innovators/",
+      "destination": "/innovators/",
+      "permanent": true
+    },
+    {
+      "source": "/Partners/",
+      "destination": "/partners/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/_template/",
+      "destination": "/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/insights/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/what-we-do/",
+      "destination": "/alliance/",
+      "permanent": true
+    },
+    {
+      "source": "/disabled-life-foundation/",
+      "destination": "/foundation/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/board/:slug/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/astrid-hendren/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/dan-pinagro/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/janet-labreck/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/john-parker/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/paul-pk-kent/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/todd-wade/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/the-network/",
+      "destination": "/alliance/",
+      "permanent": false
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/revise-innovation-gateway-listing/",
+      "destination": "/contact/",
+      "permanent": false
+    },
+    {
+      "source": "/project/kids-have-no-filter/",
+      "destination": "/foundation/",
+      "permanent": false
+    },
+    {
+      "source": "/project/the-thanda-choir-film/",
+      "destination": "/foundation/",
+      "permanent": false
+    },
+    {
+      "source": "/disabled-life-innovation-gateway/apply-for-innovation-gateway/",
+      "destination": "https://gateway.disabledlifealliance.com/apply/",
+      "permanent": true
+    },
+    {
       "source": "/disabled-life-innovation-gateway/",
       "destination": "https://gateway.disabledlifealliance.com/",
       "permanent": true
@@ -420,7 +570,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.hsforms.com; form-action 'self' https://gateway.disabledlifealliance.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.hsforms.com; form-action 'self' https://gateway.disabledlifealliance.com; frame-src https://gateway.disabledlifealliance.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",
@@ -440,7 +590,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
         },
         {
           "key": "Cross-Origin-Opener-Policy",
@@ -454,6 +604,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }
