@@ -51,7 +51,7 @@
             </li>
             <li><a href="/blog/">News</a></li>
             <li><a href="/about/">About</a></li>
-            <li class="nav-gateway"><a href="/gateway/">Explore the Gateway</a></li>
+            <li class="nav-gateway"><a href="https://gateway.disabledlifealliance.com/" data-gateway-open>Explore the Gateway</a></li>
           </ul>
         </nav>
       </div>
@@ -62,8 +62,8 @@
         <div class="container">
           <p class="eyebrow">For partners</p>
           <h1 id="page-heading">Partner with us to advance disability innovation</h1>
-          <p class="home-intro">Connect your organization’s expertise, resources and capabilities with innovators developing solutions that improve the lives of people with disabilities. Together, we can expand your organization’s reach, advance promising solutions and create new opportunities for collaboration.</p>
-          <p class="button-row"><a class="button" href="/contact/">Explore a partnership</a></p>
+          <p class="home-intro">Connect your organization’s expertise, resources and capabilities with innovators developing solutions that improve the lives of people with disabilities.</p>
+          <p class="button-row"><a class="button" href="#partnership-form">Explore a partnership</a></p>
         </div>
       </section>
 
@@ -166,11 +166,41 @@
         </div>
       </section>
 
-      <section class="closer closer-center dla-inverse" aria-labelledby="lets-explore-how-we-can-work-together">
-        <div class="container">
-          <h2 id="lets-explore-how-we-can-work-together">Let’s explore how we can work together</h2>
-          <p>Tell us about your organization, what you do and what you hope to accomplish through a partnership.</p>
-          <p class="button-row"><a class="button" href="/contact/">Explore a partnership</a></p>
+      <section class="closer dla-inverse" id="partnership-form" aria-labelledby="lets-explore-how-we-can-work-together">
+        <div class="container form-split">
+          <div>
+            <h2 id="lets-explore-how-we-can-work-together">Let’s explore how we can work together</h2>
+            <p>Tell us about your organization, what you do and what you hope to accomplish through a partnership.</p>
+          </div>
+          <div class="form-card dla-light">
+            <!-- HubSpot form "Contact Us". Field names match HubSpot's internal property names. -->
+            <form method="post" data-hubspot-portal="245914831" data-hubspot-form="a6b6ed3d-dc3a-444c-b1bc-8a56a78dbe29" data-success="Thank you. We’ve received your message and will get back to you as soon as possible." aria-labelledby="lets-explore-how-we-can-work-together">
+              <p>All fields are required.</p>
+              <div class="form-field">
+                <label for="firstname">First name</label>
+                <input id="firstname" name="firstname" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="form-field">
+                <label for="lastname">Last name</label>
+                <input id="lastname" name="lastname" type="text" autocomplete="family-name" required>
+              </div>
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="form-field">
+                <label for="message">Message</label>
+                <textarea id="message" name="website_contact_us_form_message" rows="5" required></textarea>
+              </div>
+              <div class="form-trap" aria-hidden="true">
+                <label for="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <button class="button" type="submit">Send message</button>
+              <div class="form-status" role="status" aria-live="polite"></div>
+            </form>
+            <noscript><p>This form needs JavaScript. <a href="https://share-na2.hsforms.com/2prbtPdw6REyxvIpWp42-KQ42et3j">Use our contact form on HubSpot</a> instead.</p></noscript>
+          </div>
         </div>
       </section>
     </main>
@@ -214,5 +244,6 @@
     </footer>
     <script src="/assets/js/site-nav.js" defer></script>
     <script src="/assets/js/gateway-drawer.js" defer></script>
+    <script src="/assets/js/hubspot-form.js" defer></script>
   </body>
 </html>
