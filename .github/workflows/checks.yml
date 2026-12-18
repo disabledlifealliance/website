@@ -26,3 +26,5 @@ jobs:
         run: npm run check
       - name: Accessibility (axe, WCAG 2.2 AA)
         run: npm run a11y
+      - name: Gateway drawer (title link, focus)
+        run: npm run drawer

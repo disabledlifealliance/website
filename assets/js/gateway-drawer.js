@@ -28,6 +28,8 @@
       { type: "ready", path: "/listings/x/?q=1" }  points Expand at that page
       { type: "close" }                          closes the panel (Escape pressed inside the frame)
   - While the panel is open, the same orange tab sits on the panel's left edge and closes it.
+  - The panel's title, "Innovation Gateway", is a link: it brings the panel back to the Gateway's home page
+    from wherever the visitor is inside it. Opened in a new tab or window, it goes to the full Gateway.
   - Native <dialog>: focus moves into the panel, Escape closes it, the page behind is inert,
     and focus returns to the tab, or to the link that opened it, on close. The CSS respects reduced motion.
   - A link with the data-gateway-open attribute, such as "Explore the Gateway" in the menu, opens the same
@@ -92,11 +94,19 @@
 
     var tab = tabInner(el("button", { type: "button", "class": "gw-tab gw-tab-button", "aria-haspopup": "dialog", "aria-expanded": "false", "aria-controls": "gw-drawer" }));
 
-    var dialog = el("dialog", { id: "gw-drawer", "class": "gw-drawer", "aria-labelledby": "gw-title" });
+    // The panel is named by its own label, not by the title, because the title holds the home link below
+    // and the panel's name should stay "Innovation Gateway".
+    var dialog = el("dialog", { id: "gw-drawer", "class": "gw-drawer", "aria-label": "Innovation Gateway" });
     var head = el("div", { "class": "gw-head" });
-    head.appendChild(el("h2", { id: "gw-title", "class": "gw-title" }, "Innovation Gateway"));
+    // The title is the way back to the Gateway's home page (a Gateway member's request, 18 December 2026:
+    // people reach for the top left to start again). Its name starts with its visible words (WCAG 2.5.3).
+    var title = el("h2", { id: "gw-title", "class": "gw-title" });
+    var homeLink = el("a", { "class": "gw-home", href: home, "aria-label": "Innovation Gateway home" }, "Innovation Gateway");
+    title.appendChild(homeLink);
+    head.appendChild(title);
     var actions = el("div", { "class": "gw-actions" });
-    var expand = el("a", { "class": "gw-expand", href: home }, "Expand");
+    // autofocus keeps Expand as the first focus when the panel opens, now that the title link comes before it.
+    var expand = el("a", { "class": "gw-expand", href: home, autofocus: "" }, "Expand");
     expand.appendChild(icon("gw-expand-ico", "0 0 16 16", [["path", { d: "M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" }]]));
     actions.appendChild(expand);
     var close = el("button", { type: "button", "class": "gw-close", "aria-label": "Close panel" });
@@ -135,6 +145,17 @@
       body.appendChild(frame);
     }
 
+    // The title link shows the Gateway's home page in the panel. The Gateway is on another address, so the
+    // website can't ask it to change page; it loads the home page in the frame instead. The page the visitor
+    // was on stays in the browser's history, so Back returns to it. With Command, Control, Shift or Alt the
+    // link is left alone and opens the full Gateway in a new tab or window.
+    homeLink.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (!frame) { ensureFrame(); return; }
+      frame.src = home;
+    });
+
     // ---- Motion. One state class at a time on the dialog; the CSS holds the animations. ----
     var ANIMS = { "gw-opening": ["gw-in-right", "gw-in-up"], "gw-closing": ["gw-out-right", "gw-out-down"], "gw-settling": ["gw-settle"] };
     var STATES = ["gw-opening", "gw-closing", "gw-settling", "gw-dragging"];
@@ -166,11 +187,15 @@
     }
 
     var opener = tab; // where focus goes when the panel closes
+    // Expand is where focus starts, as it was before the title became a link. autofocus above asks for that;
+    // this makes sure of it in browsers that would pick the first link instead.
+    function focusExpand() { if (document.activeElement !== expand) expand.focus({ preventScroll: true }); }
     function open(from) {
       if (dialog.open) return;
       opener = from || tab;
       ensureFrame();
       dialog.showModal();
+      focusExpand();
       tab.setAttribute("aria-expanded", "true");
       run("gw-opening");
     }
@@ -239,6 +264,7 @@
         if (drag.opening) {
           ensureFrame();
           dialog.showModal();
+          focusExpand();
           tab.setAttribute("aria-expanded", "true");
         }
         drag.rest = restY();
